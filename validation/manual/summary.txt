@@ -1,1 +1,59 @@
 ===== old =====
+console -f thread: nid=3026 (tid 3026)
+CPU used by that thread over 20 s of quiet build: 0.00 s (0.0% of one core)
+CPU used by the whole controller over the same 20 s: 20.50 s (102.5% of one core)
+thread dump of the console -f thread:
+"CLI handler for anonymous" #87 [3026] prio=5 os_prio=0 cpu=27689.07ms elapsed=28.27s tid=0x00007a7ec401fc00 nid=3026 runnable  [0x00007a7f61172000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.fs.UnixNativeDispatcher.open0(java.base@21.0.13.1/Native Method)
+	at sun.nio.fs.UnixNativeDispatcher.open(java.base@21.0.13.1/UnixNativeDispatcher.java:72)
+	at sun.nio.fs.UnixChannelFactory.open(java.base@21.0.13.1/UnixChannelFactory.java:258)
+	at sun.nio.fs.UnixChannelFactory.newFileChannel(java.base@21.0.13.1/UnixChannelFactory.java:133)
+	at sun.nio.fs.UnixChannelFactory.newFileChannel(java.base@21.0.13.1/UnixChannelFactory.java:146)
+	at sun.nio.fs.UnixFileSystemProvider.newByteChannel(java.base@21.0.13.1/UnixFileSystemProvider.java:259)
+	at java.nio.file.Files.newByteChannel(java.base@21.0.13.1/Files.java:380)
+	at java.nio.file.Files.newByteChannel(java.base@21.0.13.1/Files.java:432)
+	at java.nio.file.spi.FileSystemProvider.newInputStream(java.base@21.0.13.1/FileSystemProvider.java:420)
+	at java.nio.file.Files.newInputStream(java.base@21.0.13.1/Files.java:160)
+	at org.kohsuke.stapler.framework.io.LargeText$GzipAwareSession.isGzipStream(LargeText.java:762)
+	at org.kohsuke.stapler.framework.io.LargeText.<init>(LargeText.java:133)
+console -f returned after 57 s with output:
+Started from command line by anonymous
+Running as SYSTEM
+Building in workspace /tmp/tmp.5LTQh2DQ8t/workspace/quiet
+[quiet] $ /bin/sh -xe /tmp/jenkins11723938815559666717.sh
++ echo start
+start
++ sleep 60
++ echo done
+done
+Finished: SUCCESS
+
+===== fixed =====
+console -f thread: nid=3330 (tid 3330)
+CPU used by that thread over 20 s of quiet build: 0.00 s (0.0% of one core)
+CPU used by the whole controller over the same 20 s: 0.06 s (0.3% of one core)
+thread dump of the console -f thread:
+"CLI handler for anonymous" #90 [3330] prio=5 os_prio=0 cpu=15.70ms elapsed=28.17s tid=0x000071b4fc034030 nid=3330 waiting on condition  [0x000071b546dfe000]
+   java.lang.Thread.State: TIMED_WAITING (sleeping)
+	at java.lang.Thread.sleep0(java.base@21.0.13.1/Native Method)
+	at java.lang.Thread.sleep(java.base@21.0.13.1/Thread.java:509)
+	at hudson.cli.ConsoleCommand.run(ConsoleCommand.java:80)
+	at hudson.cli.CLICommand.main(CLICommand.java:262)
+	at hudson.cli.CLIAction$ServerSideImpl.run(CLIAction.java:364)
+	at hudson.cli.CLIAction$2.lambda$opened$0(CLIAction.java:210)
+	at hudson.cli.CLIAction$2$$Lambda/0x000071b54c667368.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@21.0.13.1/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13.1/Thread.java:1583)
+console -f returned after 57 s with output:
+Started from command line by anonymous
+Running as SYSTEM
+Building in workspace /tmp/tmp.qZpN7KzqAv/workspace/quiet
+[quiet] $ /bin/sh -xe /tmp/jenkins6619599330894325922.sh
++ echo start
+start
++ sleep 60
++ echo done
+done
+Finished: SUCCESS
+
