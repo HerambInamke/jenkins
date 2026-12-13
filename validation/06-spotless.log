@@ -1,0 +1,20 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< org.jenkins-ci.main:jenkins-core >------------------
+[INFO] Building Jenkins core 2.595-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spotless:3.10.2:check (default-cli) @ jenkins-core ---
+[INFO] Index file does not exist. Fallback to an empty index
+[INFO] Spotless.Java is keeping 1475 files clean - 0 needs changes to be clean, 1475 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] Spotless.Antlr4 is keeping 4 files clean - 0 needs changes to be clean, 4 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] Sorting file /tmp/pom10996198364278245197.xml
+[INFO] Pom file is already sorted, exiting
+[INFO] Spotless.Pom is keeping 1 files clean - 0 needs changes to be clean, 1 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.806 s
+[INFO] Finished at: 2026-12-13T14:40:25Z
+[INFO] ------------------------------------------------------------------------

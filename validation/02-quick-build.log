@@ -1,0 +1,1497 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Jenkins main module                                                [pom]
+[INFO] Jenkins BOM                                                        [pom]
+[INFO] Internal SPI for WebSocket                                         [jar]
+[INFO] Jetty 12 (EE 9) implementation for WebSocket                       [jar]
+[INFO] Jenkins cli                                                        [jar]
+[INFO] Jenkins core                                                       [jar]
+[INFO] Jenkins war                                                        [war]
+[INFO] 
+[INFO] -----------------< org.jenkins-ci.main:jenkins-parent >-----------------
+[INFO] Building Jenkins main module 2.595-SNAPSHOT                        [1/7]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ jenkins-parent ---
+[INFO] 
+[INFO] --- buildnumber:3.2.0:create (default) @ jenkins-parent ---
+[INFO] Executing: /bin/sh -c cd '/home/runner/work/jenkins/jenkins' && 'git' 'rev-parse' '--show-prefix'
+[INFO] Working directory: /home/runner/work/jenkins/jenkins
+[INFO] Executing: /bin/sh -c cd '/home/runner/work/jenkins/jenkins' && 'git' 'status' '--porcelain' '.'
+[INFO] Working directory: /home/runner/work/jenkins/jenkins
+[WARNING] Ignoring unrecognized line: ?? validation/
+[INFO] Executing: /bin/sh -c cd '/home/runner/work/jenkins/jenkins' && 'git' 'rev-parse' '--verify' 'HEAD'
+[INFO] Working directory: /home/runner/work/jenkins/jenkins
+[INFO] Storing buildNumber: 4078aaef38c505aac75ce92666813d299ce7226c at timestamp: 1797172532110
+[INFO] Executing: /bin/sh -c cd '/home/runner/work/jenkins/jenkins' && 'git' 'symbolic-ref' 'HEAD'
+[INFO] Working directory: /home/runner/work/jenkins/jenkins
+[INFO] Storing scmBranch: ci/28045-validation
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (display-info) @ jenkins-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-banned-dependencies) @ jenkins-parent ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (validate) @ jenkins-parent ---
+[INFO] 
+[INFO] --- frontend:2.0.2:install-node-and-corepack (install node and corepack) @ jenkins-parent ---
+[INFO] Installing node version v26.15.0
+[INFO] Downloading https://repo.jenkins-ci.org/nodejs-dist/v26.15.0/node-v26.15.0-linux-x64.tar.gz to /home/runner/.m2/repository/com/github/eirslett/node/26.15.0/node-26.15.0-linux-x64.tar.gz
+[INFO] No proxies configured
+[INFO] No proxy was configured, downloading directly
+[INFO] Unpacking /home/runner/.m2/repository/com/github/eirslett/node/26.15.0/node-26.15.0-linux-x64.tar.gz into /home/runner/work/jenkins/jenkins/node/tmp
+[INFO] Copying node binary from /home/runner/work/jenkins/jenkins/node/tmp/node-v26.15.0-linux-x64/bin/node to /home/runner/work/jenkins/jenkins/node/node
+[INFO] Installed node locally.
+[INFO] Installing corepack version 0.37.0
+[INFO] Downloading https://registry.npmjs.org/corepack/-/corepack-0.37.0.tgz to /home/runner/.m2/repository/com/github/eirslett/corepack/0.37.0/corepack-0.37.0.tar.gz
+[INFO] No proxies configured
+[INFO] No proxy was configured, downloading directly
+Dec 13, 2026 2:35:57 PM org.apache.http.client.protocol.ResponseProcessCookies processCookies
+WARNING: Invalid cookie header: "set-cookie: __cf_bm=NvUNHhGWbgoiM7HqpNuORwyhtgat5BTT36vR7lC6rXA-1797172557.954287-1.0.1.1-tu0F35EZpfjPtfYEAD_aL7myc6FDs6A5Xm5EzdxNayDGKs1Udl_T5DVKx.S9VZQfeagUVMBqeafvGE3YDP.XQlRlmu98JIdkudGLOSM4XTyDh0JXfW_VnDEL2gEXnqOM; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=npmjs.org; Expires=Sun, 13 Dec 2026 15:05:57 GMT". Invalid 'expires' attribute: Sun, 13 Dec 2026 15:05:57 GMT
+[INFO] Unpacking /home/runner/.m2/repository/com/github/eirslett/corepack/0.37.0/corepack-0.37.0.tar.gz into /home/runner/work/jenkins/jenkins/node/node_modules
+[INFO] Installed corepack locally.
+[INFO] No corepack executable found, creating symbolic link to /home/runner/work/jenkins/jenkins/node/node_modules/corepack/dist/corepack.js.
+[INFO] 
+[INFO] --- frontend:2.0.2:corepack (yarn install) @ jenkins-parent ---
+[INFO] Running 'corepack yarn install' in /home/runner/work/jenkins/jenkins
+[INFO] ➤ YN0000: · Yarn 4.19.0
+[INFO] ➤ YN0000: ┌ Resolution step
+[INFO] ::group::Resolution step
+[INFO] ::endgroup::
+[INFO] ➤ YN0000: └ Completed
+[INFO] ➤ YN0000: ┌ Fetch step
+[INFO] ::group::Fetch step
+[INFO] ➤ YN0013: │ 621 packages were added to the project (+ 169.21 MiB).
+[INFO] ::endgroup::
+[INFO] ➤ YN0000: └ Completed in 3s 764ms
+[INFO] ➤ YN0000: ┌ Link step
+[INFO] ::group::Link step
+[INFO] ➤ YN0004: │ @parcel/watcher@npm:2.6.0 lists build scripts, but all build scripts have been disabled.
+[INFO] ::endgroup::
+[INFO] ➤ YN0000: └ Completed in 1s 846ms
+[INFO] ➤ YN0000: · Done with warnings in 5s 802ms
+[INFO] 
+[INFO] --- frontend:2.0.2:corepack (yarn build) @ jenkins-parent ---
+[INFO] Running 'corepack yarn build' in /home/runner/work/jenkins/jenkins
+[INFO] assets by path pages/ 112 KiB
+[INFO]   assets by path pages/*.js 23.3 KiB 5 assets
+[INFO]   assets by path pages/project/*.js 44.9 KiB 3 assets
+[INFO]   + 3 assets
+[INFO] assets by path *.js 1.26 MiB
+[INFO]   assets by status 911 KiB [big]
+[INFO]     asset pluginSetupWizard.js 568 KiB [emitted] [big] (name: pluginSetupWizard) 1 related asset
+[INFO]     asset vendors.js 343 KiB [emitted] [big] (name: vendors) (id hint: commons) 1 related asset
+[INFO]   + 8 assets
+[INFO] assets by path *.css 419 KiB
+[INFO]   asset styles.css 224 KiB [emitted] [minimized] (name: styles) 1 related asset
+[INFO]   asset pluginSetupWizard.css 162 KiB [emitted] [minimized] (name: pluginSetupWizard) 1 related asset
+[INFO]   asset simple-page.css 33.3 KiB [emitted] [minimized] (name: simple-page) 1 related asset
+[INFO]   asset add-item.css 262 bytes [emitted] [minimized] (name: add-item) 1 related asset
+[INFO] asset components/row-selection-controller.js 3.08 KiB [emitted] (name: components/row-selection-controller) 1 related asset
+[INFO] runtime modules 45.4 KiB 122 modules
+[INFO] orphan modules 1.43 MiB [orphan] 54 modules
+[INFO] cacheable modules 1.1 MiB (javascript) 427 KiB (css/mini-extract)
+[INFO]   modules by path ./node_modules/ 433 KiB
+[INFO]     modules by path ./node_modules/@popperjs/core/lib/ 66.3 KiB 53 modules
+[INFO]     modules by path ./node_modules/handlebars/ 135 KiB 21 modules
+[INFO]     modules by path ./node_modules/lodash/*.js 13.9 KiB 14 modules
+[INFO]     modules by path ./node_modules/style-loader/dist/runtime/*.js 5.84 KiB 6 modules
+[INFO]     + 3 modules
+[INFO]   modules by path ./src/main/ 697 KiB (javascript) 427 KiB (css/mini-extract)
+[INFO]     modules by path ./src/main/js/ 692 KiB (javascript) 679 bytes (css/mini-extract) 42 modules
+[INFO]     modules by path ./src/main/scss/*.scss 5.21 KiB (javascript) 426 KiB (css/mini-extract)
+[INFO]       javascript modules 5.21 KiB 6 modules
+[INFO]       css modules 426 KiB 3 modules
+[INFO] 
+[INFO] WARNING in asset size limit: The following asset(s) exceed the recommended size limit (244 KiB).
+[INFO] This can impact web performance.
+[INFO] Assets: 
+[INFO]   pluginSetupWizard.js (568 KiB)
+[INFO]   vendors.js (343 KiB)
+[INFO]     Largest modules: ./node_modules/sortablejs/modular/sortable.core.esm.js (117 KiB), ./node_modules/tippy.js/dist/tippy.esm.js + 1 modules (73.3 KiB), ./node_modules/hotkeys-js/dist/hotkeys.esm.js (21.1 KiB)
+[INFO] 
+[INFO] WARNING in entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
+[INFO] Entrypoints:
+[INFO]   pluginSetupWizard (1.05 MiB)
+[INFO]       vendors.js
+[INFO]       pluginSetupWizard.css
+[INFO]       pluginSetupWizard.js
+[INFO]   plugin-manager-ui (524 KiB)
+[INFO]       vendors.js
+[INFO]       plugin-manager-ui.js
+[INFO]   add-item (365 KiB)
+[INFO]       vendors.js
+[INFO]       add-item.css
+[INFO]       add-item.js
+[INFO]   pages/dashboard/home (385 KiB)
+[INFO]       vendors.js
+[INFO]       pages/dashboard/home.js
+[INFO]   app (460 KiB)
+[INFO]       vendors.js
+[INFO]       app.js
+[INFO]   header (380 KiB)
+[INFO]       vendors.js
+[INFO]       header.js
+[INFO]   pages/cloud-set (360 KiB)
+[INFO]       vendors.js
+[INFO]       pages/cloud-set.css
+[INFO]       pages/cloud-set.js
+[INFO]   keyboard-shortcuts (350 KiB)
+[INFO]       vendors.js
+[INFO]       keyboard-shortcuts.js
+[INFO]   sortable-drag-drop (352 KiB)
+[INFO]       vendors.js
+[INFO]       sortable-drag-drop.js
+[INFO]   pages/project/builds-card (356 KiB)
+[INFO]       vendors.js
+[INFO]       pages/project/builds-card.js
+[INFO]   pages/project/builds-card-new (374 KiB)
+[INFO]       vendors.js
+[INFO]       pages/project/builds-card-new.js
+[INFO]   simple-page (376 KiB)
+[INFO]       vendors.js
+[INFO]       simple-page.css
+[INFO]   styles (567 KiB)
+[INFO]       vendors.js
+[INFO]       styles.css
+[INFO] 
+[INFO] 
+[INFO] WARNING in webpack performance recommendations: 
+[INFO] You can limit the size of your bundles by using import() or require.ensure to lazy load some parts of your application.
+[INFO] For more info visit https://webpack.js.org/guides/code-splitting/
+[INFO] 
+[INFO] webpack 5.113.0 compiled with 3 warnings in 4973 ms
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (check-junit-imports) @ jenkins-parent ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (default) @ jenkins-parent ---
+[INFO] Skipping remote resources execution.
+[INFO] 
+[INFO] --- flatten:1.8.0:flatten (flatten) @ jenkins-parent ---
+[INFO] Generating flattened POM of project org.jenkins-ci.main:jenkins-parent:pom:2.595-SNAPSHOT...
+[INFO] 
+[INFO] --- frontend:2.0.2:corepack (yarn test) @ jenkins-parent ---
+[INFO] Skipping execution.
+[INFO] 
+[INFO] --- frontend:2.0.2:corepack (yarn lint:ci) @ jenkins-parent ---
+[INFO] Skipping execution.
+[INFO] 
+[INFO] --- frontend:2.0.2:corepack (prettier) @ jenkins-parent ---
+[INFO] Skipping execution.
+[INFO] 
+[INFO] >>> spotbugs:4.10.4.1:check (spotbugs) > :spotbugs @ jenkins-parent >>>
+[INFO] 
+[INFO] --- spotbugs:4.10.4.1:spotbugs (spotbugs) @ jenkins-parent ---
+[INFO] Spotbugs plugin skipped
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.10.4.1:spotbugs report goal
+[INFO] 
+[INFO] <<< spotbugs:4.10.4.1:check (spotbugs) < :spotbugs @ jenkins-parent <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.10.4.1:check (spotbugs) @ jenkins-parent ---
+[INFO] Spotbugs plugin skipped
+[INFO] 
+[INFO] --- spotless:3.10.2:check (spotless) @ jenkins-parent ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ jenkins-parent ---
+[INFO] Installing /home/runner/work/jenkins/jenkins/target/jenkins-parent-2.595-SNAPSHOT.pom to /home/runner/.m2/repository/org/jenkins-ci/main/jenkins-parent/2.595-SNAPSHOT/jenkins-parent-2.595-SNAPSHOT.pom
+[INFO] 
+[INFO] ------------------< org.jenkins-ci.main:jenkins-bom >-------------------
+[INFO] Building Jenkins BOM 2.595-SNAPSHOT                                [2/7]
+[INFO]   from bom/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ jenkins-bom ---
+[INFO] 
+[INFO] --- buildnumber:3.2.0:create (default) @ jenkins-bom ---
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (display-info) @ jenkins-bom ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-banned-dependencies) @ jenkins-bom ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (validate) @ jenkins-bom ---
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (check-junit-imports) @ jenkins-bom ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (default) @ jenkins-bom ---
+[INFO] Skipping remote resources execution.
+[INFO] 
+[INFO] --- flatten:1.8.0:flatten (flatten) @ jenkins-bom ---
+[INFO] Generating flattened POM of project org.jenkins-ci.main:jenkins-bom:pom:2.595-SNAPSHOT...
+[INFO] 
+[INFO] >>> spotbugs:4.10.4.1:check (spotbugs) > :spotbugs @ jenkins-bom >>>
+[INFO] 
+[INFO] --- spotbugs:4.10.4.1:spotbugs (spotbugs) @ jenkins-bom ---
+[INFO] Spotbugs plugin skipped
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.10.4.1:spotbugs report goal
+[INFO] 
+[INFO] <<< spotbugs:4.10.4.1:check (spotbugs) < :spotbugs @ jenkins-bom <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.10.4.1:check (spotbugs) @ jenkins-bom ---
+[INFO] Spotbugs plugin skipped
+[INFO] 
+[INFO] --- spotless:3.10.2:check (spotless) @ jenkins-bom ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ jenkins-bom ---
+[INFO] Installing /home/runner/work/jenkins/jenkins/bom/target/jenkins-bom-2.595-SNAPSHOT.pom to /home/runner/.m2/repository/org/jenkins-ci/main/jenkins-bom/2.595-SNAPSHOT/jenkins-bom-2.595-SNAPSHOT.pom
+[INFO] 
+[INFO] -----------------< org.jenkins-ci.main:websocket-spi >------------------
+[INFO] Building Internal SPI for WebSocket 2.595-SNAPSHOT                 [3/7]
+[INFO]   from websocket/spi/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ websocket-spi ---
+[INFO] 
+[INFO] --- buildnumber:3.2.0:create (default) @ websocket-spi ---
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (display-info) @ websocket-spi ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-banned-dependencies) @ websocket-spi ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (validate) @ websocket-spi ---
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (check-junit-imports) @ websocket-spi ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (default) @ websocket-spi ---
+[INFO] Skipping remote resources execution.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ websocket-spi ---
+[INFO] skip non existing resourceDirectory /home/runner/work/jenkins/jenkins/websocket/spi/src/main/resources
+[INFO] skip non existing resourceDirectory /home/runner/work/jenkins/jenkins/websocket/spi/src/filter/resources
+[INFO] 
+[INFO] --- flatten:1.8.0:flatten (flatten) @ websocket-spi ---
+[INFO] Generating flattened POM of project org.jenkins-ci.main:websocket-spi:jar:2.595-SNAPSHOT...
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ websocket-spi ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ websocket-spi ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ websocket-spi ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ websocket-spi ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ websocket-spi ---
+[INFO] Building jar: /home/runner/work/jenkins/jenkins/websocket/spi/target/websocket-spi-2.595-SNAPSHOT.jar
+[INFO] 
+[INFO] >>> spotbugs:4.10.4.1:check (spotbugs) > :spotbugs @ websocket-spi >>>
+[INFO] 
+[INFO] --- spotbugs:4.10.4.1:spotbugs (spotbugs) @ websocket-spi ---
+[INFO] Spotbugs plugin skipped
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.10.4.1:spotbugs report goal
+[INFO] 
+[INFO] <<< spotbugs:4.10.4.1:check (spotbugs) < :spotbugs @ websocket-spi <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.10.4.1:check (spotbugs) @ websocket-spi ---
+[INFO] Spotbugs plugin skipped
+[INFO] 
+[INFO] --- spotless:3.10.2:check (spotless) @ websocket-spi ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ websocket-spi ---
+[INFO] Installing /home/runner/work/jenkins/jenkins/websocket/spi/target/websocket-spi-2.595-SNAPSHOT.pom to /home/runner/.m2/repository/org/jenkins-ci/main/websocket-spi/2.595-SNAPSHOT/websocket-spi-2.595-SNAPSHOT.pom
+[INFO] Installing /home/runner/work/jenkins/jenkins/websocket/spi/target/websocket-spi-2.595-SNAPSHOT.jar to /home/runner/.m2/repository/org/jenkins-ci/main/websocket-spi/2.595-SNAPSHOT/websocket-spi-2.595-SNAPSHOT.jar
+[INFO] 
+[INFO] -------------< org.jenkins-ci.main:websocket-jetty12-ee9 >--------------
+[INFO] Building Jetty 12 (EE 9) implementation for WebSocket 2.595-SNAPSHOT [4/7]
+[INFO]   from websocket/jetty12-ee9/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ websocket-jetty12-ee9 ---
+[INFO] 
+[INFO] --- buildnumber:3.2.0:create (default) @ websocket-jetty12-ee9 ---
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (display-info) @ websocket-jetty12-ee9 ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-banned-dependencies) @ websocket-jetty12-ee9 ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (validate) @ websocket-jetty12-ee9 ---
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (check-junit-imports) @ websocket-jetty12-ee9 ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (default) @ websocket-jetty12-ee9 ---
+[INFO] Skipping remote resources execution.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ websocket-jetty12-ee9 ---
+[INFO] skip non existing resourceDirectory /home/runner/work/jenkins/jenkins/websocket/jetty12-ee9/src/main/resources
+[INFO] skip non existing resourceDirectory /home/runner/work/jenkins/jenkins/websocket/jetty12-ee9/src/filter/resources
+[INFO] 
+[INFO] --- flatten:1.8.0:flatten (flatten) @ websocket-jetty12-ee9 ---
+[INFO] Generating flattened POM of project org.jenkins-ci.main:websocket-jetty12-ee9:jar:2.595-SNAPSHOT...
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ websocket-jetty12-ee9 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/classes
+[INFO] Writing META-INF/services/jenkins.websocket.Provider
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ websocket-jetty12-ee9 ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ websocket-jetty12-ee9 ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ websocket-jetty12-ee9 ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ websocket-jetty12-ee9 ---
+[INFO] Building jar: /home/runner/work/jenkins/jenkins/websocket/jetty12-ee9/target/websocket-jetty12-ee9-2.595-SNAPSHOT.jar
+[INFO] 
+[INFO] >>> spotbugs:4.10.4.1:check (spotbugs) > :spotbugs @ websocket-jetty12-ee9 >>>
+[INFO] 
+[INFO] --- spotbugs:4.10.4.1:spotbugs (spotbugs) @ websocket-jetty12-ee9 ---
+[INFO] Spotbugs plugin skipped
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.10.4.1:spotbugs report goal
+[INFO] 
+[INFO] <<< spotbugs:4.10.4.1:check (spotbugs) < :spotbugs @ websocket-jetty12-ee9 <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.10.4.1:check (spotbugs) @ websocket-jetty12-ee9 ---
+[INFO] Spotbugs plugin skipped
+[INFO] 
+[INFO] --- spotless:3.10.2:check (spotless) @ websocket-jetty12-ee9 ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ websocket-jetty12-ee9 ---
+[INFO] Installing /home/runner/work/jenkins/jenkins/websocket/jetty12-ee9/target/websocket-jetty12-ee9-2.595-SNAPSHOT.pom to /home/runner/.m2/repository/org/jenkins-ci/main/websocket-jetty12-ee9/2.595-SNAPSHOT/websocket-jetty12-ee9-2.595-SNAPSHOT.pom
+[INFO] Installing /home/runner/work/jenkins/jenkins/websocket/jetty12-ee9/target/websocket-jetty12-ee9-2.595-SNAPSHOT.jar to /home/runner/.m2/repository/org/jenkins-ci/main/websocket-jetty12-ee9/2.595-SNAPSHOT/websocket-jetty12-ee9-2.595-SNAPSHOT.jar
+[INFO] 
+[INFO] ----------------------< org.jenkins-ci.main:cli >-----------------------
+[INFO] Building Jenkins cli 2.595-SNAPSHOT                                [5/7]
+[INFO]   from cli/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ cli ---
+[INFO] 
+[INFO] --- buildnumber:3.2.0:create (default) @ cli ---
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (display-info) @ cli ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-banned-dependencies) @ cli ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (validate) @ cli ---
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ cli ---
+[INFO] 
+[INFO] --- build-helper:3.6.2:add-source (add-source) @ cli ---
+[INFO] Source directory: /home/runner/work/jenkins/jenkins/cli/target/generated-sources/localizer added.
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (check-junit-imports) @ cli ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (default) @ cli ---
+[INFO] Skipping remote resources execution.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ cli ---
+[INFO] Copying 12 resources from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/filter/resources to target/classes
+[INFO] The encoding used to copy filtered properties files has not been set. This means that the same encoding will be used to copy filtered properties files as when copying other filtered resources. This might not be what you want! Run your build with --debug to see which files might be affected. Read more at https://maven.apache.org/plugins/maven-resources-plugin/examples/filtering-properties-files.html
+[INFO] 
+[INFO] --- flatten:1.8.0:flatten (flatten) @ cli ---
+[INFO] Generating flattened POM of project org.jenkins-ci.main:cli:jar:2.595-SNAPSHOT...
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ cli ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 12 source files with javac [debug parameters release 21] to target/classes
+[WARNING] unknown enum constant javax.annotation.meta.When.ALWAYS
+  reason: class file for javax.annotation.meta.When not found
+[WARNING] unknown enum constant javax.annotation.meta.When.ALWAYS
+  reason: class file for javax.annotation.meta.When not found
+[WARNING] unknown enum constant javax.annotation.meta.When.ALWAYS
+  reason: class file for javax.annotation.meta.When not found
+[INFO] /home/runner/work/jenkins/jenkins/cli/src/main/java/hudson/cli/CLI.java: Some input files use or override a deprecated API.
+[INFO] /home/runner/work/jenkins/jenkins/cli/src/main/java/hudson/cli/CLI.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ cli ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ cli ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ cli ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ cli ---
+[INFO] Building jar: /home/runner/work/jenkins/jenkins/cli/target/cli-2.595-SNAPSHOT.jar
+[INFO] 
+[INFO] --- shade:3.6.2:shade (default) @ cli ---
+[WARNING] commons-io-2.22.0.jar, jcl-over-slf4j-2.0.20.jar, slf4j-api-2.0.20.jar, slf4j-jdk14-2.0.20.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/LICENSE.txt
+[WARNING] annotation-indexer-1.213.v92788b_1f0a_21.jar, bcprov-jdk18on-1.87.jar, cli-2.595-SNAPSHOT.jar, commons-io-2.22.0.jar, jcl-over-slf4j-2.0.20.jar, localizer-1.31.jar, slf4j-api-2.0.20.jar, slf4j-jdk14-2.0.20.jar, sshd-common-2.20.1.jar, sshd-core-2.20.1.jar, tyrus-standalone-client-jdk-2.2.2.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/MANIFEST.MF
+[WARNING] bcprov-jdk18on-1.87.jar, tyrus-standalone-client-jdk-2.2.2.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/LICENSE.md
+[WARNING] sshd-common-2.20.1.jar, sshd-core-2.20.1.jar define 3 overlapping resources: 
+[WARNING]   - META-INF/DEPENDENCIES
+[WARNING]   - META-INF/LICENSE
+[WARNING]   - META-INF/NOTICE
+[WARNING] maven-shade-plugin has detected that some files are
+[WARNING] present in two or more JARs. When this happens, only one
+[WARNING] single version of the file is copied to the uber jar.
+[WARNING] Usually this is not harmful and you can skip these warnings,
+[WARNING] otherwise try to manually exclude artifacts based on
+[WARNING] mvn dependency:tree -Ddetail=true and the above output.
+[WARNING] See https://maven.apache.org/plugins/maven-shade-plugin/
+[INFO] Replacing original artifact with shaded artifact.
+[INFO] 
+[INFO] >>> spotbugs:4.10.4.1:check (spotbugs) > :spotbugs @ cli >>>
+[INFO] 
+[INFO] --- spotbugs:4.10.4.1:spotbugs (spotbugs) @ cli ---
+[INFO] Spotbugs plugin skipped
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.10.4.1:spotbugs report goal
+[INFO] 
+[INFO] <<< spotbugs:4.10.4.1:check (spotbugs) < :spotbugs @ cli <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.10.4.1:check (spotbugs) @ cli ---
+[INFO] Spotbugs plugin skipped
+[INFO] 
+[INFO] --- spotless:3.10.2:check (spotless) @ cli ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ cli ---
+[INFO] Installing /home/runner/work/jenkins/jenkins/cli/target/cli-2.595-SNAPSHOT.pom to /home/runner/.m2/repository/org/jenkins-ci/main/cli/2.595-SNAPSHOT/cli-2.595-SNAPSHOT.pom
+[INFO] Installing /home/runner/work/jenkins/jenkins/cli/target/cli-2.595-SNAPSHOT.jar to /home/runner/.m2/repository/org/jenkins-ci/main/cli/2.595-SNAPSHOT/cli-2.595-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------------< org.jenkins-ci.main:jenkins-core >------------------
+[INFO] Building Jenkins core 2.595-SNAPSHOT                               [6/7]
+[INFO]   from core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ jenkins-core ---
+[INFO] 
+[INFO] --- buildnumber:3.2.0:create (default) @ jenkins-core ---
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (display-info) @ jenkins-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-banned-dependencies) @ jenkins-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (validate) @ jenkins-core ---
+[INFO] 
+[INFO] --- dependency:3.11.0:properties (default) @ jenkins-core ---
+[INFO] 
+[INFO] --- build-helper:3.6.2:add-source (add-source) @ jenkins-core ---
+[INFO] Source directory: /home/runner/work/jenkins/jenkins/core/target/generated-sources/antlr4 added.
+[INFO] Source directory: /home/runner/work/jenkins/jenkins/core/target/generated-sources/localizer added.
+[INFO] Source directory: /home/runner/work/jenkins/jenkins/core/target/generated-sources/taglib-interface added.
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ jenkins-core ---
+[INFO] 
+[INFO] --- antlr4:4.13.2:antlr4 (antlr) @ jenkins-core ---
+[INFO] ANTLR 4: Processing source directory /home/runner/work/jenkins/jenkins/core/src/main/antlr4
+[INFO] Processing grammar: hudson/model/labels/LabelExpressionLexer.g4
+[INFO] Processing grammar: hudson/model/labels/LabelExpressionParser.g4
+[INFO] Processing grammar: hudson/scheduler/CrontabLexer.g4
+[INFO] Processing grammar: hudson/scheduler/CrontabParser.g4
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (check-junit-imports) @ jenkins-core ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- hpi:3.1838.va_13472137a_6a_:generate-taglib-interface (default) @ jenkins-core ---
+[INFO] lib/layout/DropdownsTagLib.java
+[INFO] lib/layout/HeaderTagLib.java
+[INFO] lib/layout/HeaderTagLib.gdsl
+[INFO] lib/layout/DropdownsTagLib.gdsl
+[INFO] jenkins/PluginManagerTagLib.java
+[INFO] jenkins/ToolsTagLib.java
+[INFO] jenkins/ToolsTagLib.gdsl
+[INFO] jenkins/PluginManagerTagLib.gdsl
+[INFO] jenkins/security/HudsonPrivateSecurityRealmTagLib.java
+[INFO] jenkins/security/HudsonPrivateSecurityRealmTagLib.gdsl
+[INFO] lib/FormTagLib.java
+[INFO] lib/JenkinsTagLib.java
+[INFO] lib/LayoutTagLib.java
+[INFO] lib/TestTagLib.java
+[INFO] lib/FormTagLib.gdsl
+[INFO] lib/JenkinsTagLib.gdsl
+[INFO] lib/TestTagLib.gdsl
+[INFO] lib/LayoutTagLib.gdsl
+[INFO] lib/jenkins/NewFromListTagLib.java
+[INFO] lib/jenkins/ProjectTagLib.java
+[INFO] lib/jenkins/NewFromListTagLib.gdsl
+[INFO] lib/jenkins/ProjectTagLib.gdsl
+[INFO] 
+[INFO] --- dependency:3.11.0:copy (winsw) @ jenkins-core ---
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (default) @ jenkins-core ---
+[INFO] Skipping remote resources execution.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ jenkins-core ---
+[INFO] Copying 9031 resources from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/filter/resources to target/classes
+[INFO] The encoding used to copy filtered properties files has not been set. This means that the same encoding will be used to copy filtered properties files as when copying other filtered resources. This might not be what you want! Run your build with --debug to see which files might be affected. Read more at https://maven.apache.org/plugins/maven-resources-plugin/examples/filtering-properties-files.html
+[INFO] 
+[INFO] --- flatten:1.8.0:flatten (flatten) @ jenkins-core ---
+[INFO] Generating flattened POM of project org.jenkins-ci.main:jenkins-core:jar:2.595-SNAPSHOT...
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ jenkins-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1373 source files with javac [debug parameters release 21] to target/classes
+[WARNING] unknown enum constant javax.annotation.meta.When.MAYBE
+  reason: class file for javax.annotation.meta.When not found
+[WARNING] unknown enum constant javax.annotation.meta.When.ALWAYS
+[WARNING] unknown enum constant javax.annotation.meta.When.UNKNOWN
+[WARNING] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/Extension.java:[75,9] should be marked @Retention(RetentionPolicy.SOURCE)
+[INFO] hudson.AboutJenkins indexed under hudson.Extension
+[INFO] hudson.ExtensionFinder.DefaultGuiceExtensionAnnotation indexed under hudson.Extension
+[INFO] hudson.ExtensionFinder.GuiceFinder indexed under hudson.Extension
+[INFO] hudson.PluginManager.PluginCycleDependenciesMonitor indexed under hudson.Extension
+[INFO] hudson.PluginManager.PluginUpdateMonitor indexed under hudson.Extension
+[INFO] hudson.PluginManager.PluginDeprecationMonitor indexed under hudson.Extension
+[INFO] hudson.PluginWrapper.NOTICE indexed under hudson.Extension
+[INFO] hudson.ProxyConfiguration.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.ProxyConfigurationManager indexed under hudson.Extension
+[INFO] hudson.TcpSlaveAgentListener.PingAgentProtocol indexed under hudson.Extension
+[INFO] hudson.TcpSlaveAgentListener.EnforcedPortHealthCheck indexed under hudson.Extension
+[INFO] hudson.cli.AddJobToViewCommand indexed under hudson.Extension
+[INFO] hudson.cli.BuildCommand indexed under hudson.Extension
+[INFO] hudson.cli.CLIAction indexed under hudson.Extension
+[INFO] hudson.cli.CancelQuietDownCommand indexed under hudson.Extension
+[INFO] hudson.cli.ClearQueueCommand indexed under hudson.Extension
+[INFO] hudson.cli.CliCrumbExclusion indexed under hudson.Extension
+[INFO] hudson.cli.ConnectNodeCommand indexed under hudson.Extension
+[INFO] hudson.cli.ConsoleCommand indexed under hudson.Extension
+[INFO] hudson.cli.CopyJobCommand indexed under hudson.Extension
+[INFO] hudson.cli.CreateJobCommand indexed under hudson.Extension
+[INFO] hudson.cli.CreateNodeCommand indexed under hudson.Extension
+[INFO] hudson.cli.CreateViewCommand indexed under hudson.Extension
+[INFO] hudson.cli.DeleteBuildsCommand indexed under hudson.Extension
+[INFO] hudson.cli.DeleteJobCommand indexed under hudson.Extension
+[INFO] hudson.cli.DeleteNodeCommand indexed under hudson.Extension
+[INFO] hudson.cli.DeleteViewCommand indexed under hudson.Extension
+[INFO] hudson.cli.DisablePluginCommand indexed under hudson.Extension
+[INFO] hudson.cli.DisconnectNodeCommand indexed under hudson.Extension
+[INFO] hudson.cli.EnablePluginCommand indexed under hudson.Extension
+[INFO] hudson.cli.GetJobCommand indexed under hudson.Extension
+[INFO] hudson.cli.GetNodeCommand indexed under hudson.Extension
+[INFO] hudson.cli.GetViewCommand indexed under hudson.Extension
+[INFO] hudson.cli.GroovyCommand indexed under hudson.Extension
+[INFO] hudson.cli.GroovyshCommand indexed under hudson.Extension
+[INFO] hudson.cli.HelpCommand indexed under hudson.Extension
+[INFO] hudson.cli.InstallPluginCommand indexed under hudson.Extension
+[INFO] hudson.cli.ListChangesCommand indexed under hudson.Extension
+[INFO] hudson.cli.ListJobsCommand indexed under hudson.Extension
+[INFO] hudson.cli.ListPluginsCommand indexed under hudson.Extension
+[INFO] hudson.cli.OfflineNodeCommand indexed under hudson.Extension
+[INFO] hudson.cli.OnlineNodeCommand indexed under hudson.Extension
+[INFO] hudson.cli.QuietDownCommand indexed under hudson.Extension
+[INFO] hudson.cli.ReloadConfigurationCommand indexed under hudson.Extension
+[INFO] hudson.cli.ReloadJobCommand indexed under hudson.Extension
+[INFO] hudson.cli.RemoveJobFromViewCommand indexed under hudson.Extension
+[INFO] hudson.cli.SessionIdCommand indexed under hudson.Extension
+[INFO] hudson.cli.SetBuildDescriptionCommand indexed under hudson.Extension
+[INFO] hudson.cli.SetBuildDisplayNameCommand indexed under hudson.Extension
+[INFO] hudson.cli.UpdateJobCommand indexed under hudson.Extension
+[INFO] hudson.cli.UpdateNodeCommand indexed under hudson.Extension
+[INFO] hudson.cli.UpdateViewCommand indexed under hudson.Extension
+[INFO] hudson.cli.VersionCommand indexed under hudson.Extension
+[INFO] hudson.cli.WaitNodeOfflineCommand indexed under hudson.Extension
+[INFO] hudson.cli.WaitNodeOnlineCommand indexed under hudson.Extension
+[INFO] hudson.cli.WhoAmICommand indexed under hudson.Extension
+[INFO] hudson.cli.declarative.CLIRegisterer indexed under hudson.Extension
+[INFO] hudson.console.ConsoleAnnotatorFactory.RootAction indexed under hudson.Extension
+[INFO] hudson.console.ExpandableDetailsNote.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.console.HyperlinkNote.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.console.ModelHyperlinkNote.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.console.UrlAnnotator indexed under hudson.Extension
+[INFO] hudson.diagnosis.HudsonHomeDiskUsageChecker indexed under hudson.Extension
+[INFO] hudson.diagnosis.HudsonHomeDiskUsageMonitor indexed under hudson.Extension
+[INFO] hudson.diagnosis.MemoryUsageMonitor indexed under hudson.Extension
+[INFO] hudson.diagnosis.NullIdDescriptorMonitor indexed under hudson.Extension
+[INFO] hudson.diagnosis.OldDataMonitor indexed under hudson.Extension
+[INFO] hudson.diagnosis.OldDataMonitor.ManagementLinkImpl indexed under hudson.Extension
+[INFO] hudson.diagnosis.OldDataMonitor.changeListener indexed under hudson.Extension
+[INFO] hudson.diagnosis.OldDataMonitor.itemDeleteListener indexed under hudson.Extension
+[INFO] hudson.diagnosis.ReverseProxySetupMonitor indexed under hudson.Extension
+[INFO] hudson.diagnosis.TooManyJobsButNoView indexed under hudson.Extension
+[INFO] hudson.logging.LogRecorder.ComputerLogInitializer indexed under hudson.Extension
+[INFO] hudson.markup.EscapedMarkupFormatter.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.AllView.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.BooleanParameterDefinition.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.BuildAuthorizationToken.ItemListenerImpl indexed under hudson.Extension
+[INFO] hudson.model.ChoiceParameterDefinition.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.Computer.InternalComputerListener indexed under hudson.Extension
+[INFO] hudson.model.Computer.BasicComputerDetailFactory indexed under hudson.Extension
+[INFO] hudson.model.ComputerPinger.BuiltInComputerPinger indexed under hudson.Extension
+[INFO] hudson.model.ComputerSet.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.ComputerSet.ComputerSourceImpl indexed under hudson.Extension
+[INFO] hudson.model.DisplayNameListener indexed under hudson.Extension
+[INFO] hudson.model.DownloadService indexed under hudson.Extension
+[INFO] hudson.model.EnvironmentContributor.EnvVarsHtml indexed under hudson.Extension
+[INFO] hudson.model.FileParameterDefinition.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.FileParameterValue.CancelledQueueListener indexed under hudson.Extension
+[INFO] hudson.model.Fingerprint.ProjectRenameListener indexed under hudson.Extension
+[INFO] hudson.model.FingerprintCleanupThread indexed under hudson.Extension
+[INFO] hudson.model.FreeStyleProject.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.JDK.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.Job.LastItemListener indexed under hudson.Extension
+[INFO] hudson.model.Job.DefaultBuildNumberAssigner indexed under hudson.Extension
+[INFO] hudson.model.Job.SubItemBuildsLocationImpl indexed under hudson.Extension
+[INFO] hudson.model.Job.BasicJobDetailFactory indexed under hudson.Extension
+[INFO] hudson.model.Label.LabelComputerSourceImpl indexed under hudson.Extension
+[INFO] hudson.model.ListView.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.ListView.Listener indexed under hudson.Extension
+[INFO] hudson.model.LoadStatistics.LoadStatisticsUpdater indexed under hudson.Extension
+[INFO] hudson.model.ManageJenkinsAction indexed under hudson.Extension
+[INFO] hudson.model.MyView.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.MyViewsProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.PaneStatusProperties.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.ParametersDefinitionProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.PasswordParameterDefinition.ParameterDescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.ProxyView.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.Queue.Saver indexed under hudson.Extension
+[INFO] hudson.model.RestartListener.Default indexed under hudson.Extension
+[INFO] hudson.model.Run.BasicRunDetailFactory indexed under hudson.Extension
+[INFO] hudson.model.RunParameterDefinition.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.StringParameterDefinition.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.TextParameterDefinition.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.TimeZoneProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.UpdateCenter.CoreUpdateMonitor indexed under hudson.Extension
+[INFO] hudson.model.UsageStatistics indexed under hudson.Extension
+[INFO] hudson.model.User.AllUsers indexed under hudson.Extension
+[INFO] hudson.model.User.FullNameIdResolver indexed under hudson.Extension
+[INFO] hudson.model.User.UserIDCanonicalIdResolver indexed under hudson.Extension
+[INFO] hudson.model.WorkspaceCleanupThread indexed under hudson.Extension
+[INFO] hudson.model.queue.LoadPredictor.CurrentlyRunningTasks indexed under hudson.Extension
+[INFO] hudson.model.userproperty.UserPropertyCategory.Unclassified indexed under hudson.Extension
+[INFO] hudson.model.userproperty.UserPropertyCategory.Account indexed under hudson.Extension
+[INFO] hudson.model.userproperty.UserPropertyCategory.Preferences indexed under hudson.Extension
+[INFO] hudson.model.userproperty.UserPropertyCategory.Experimental indexed under hudson.Extension
+[INFO] hudson.model.userproperty.UserPropertyCategory.Appearance indexed under hudson.Extension
+[INFO] hudson.model.userproperty.UserPropertyCategory.Security indexed under hudson.Extension
+[INFO] hudson.model.userproperty.UserPropertyCategory.Invisible indexed under hudson.Extension
+[INFO] hudson.model.userproperty.UserPropertyCategoryAccountAction.AccountActionFactory indexed under hudson.Extension
+[INFO] hudson.model.userproperty.UserPropertyCategoryAppearanceAction.AppearanceActionFactory indexed under hudson.Extension
+[INFO] hudson.model.userproperty.UserPropertyCategoryExperimentalAction.ExperimentalActionFactory indexed under hudson.Extension
+[INFO] hudson.model.userproperty.UserPropertyCategoryPreferencesAction.PreferencesActionFactory indexed under hudson.Extension
+[INFO] hudson.model.userproperty.UserPropertyCategorySecurityAction.SecurityActionFactory indexed under hudson.Extension
+[INFO] hudson.node_monitors.ArchitectureMonitor.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.node_monitors.ClockMonitor.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.node_monitors.DiskSpaceMonitor.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.node_monitors.DiskSpaceMonitorNodeProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.node_monitors.MonitorMarkedNodeOffline indexed under hudson.Extension
+[INFO] hudson.node_monitors.NodeMonitorUpdater indexed under hudson.Extension
+[INFO] hudson.node_monitors.ResponseTimeMonitor.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.node_monitors.SwapSpaceMonitor.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.node_monitors.TemporarySpaceMonitor.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.scm.NullSCM.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.search.UserSearchProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.security.AuthorizationStrategy.Unsecured.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.security.FullControlOnceLoggedInAuthorizationStrategy.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.security.GlobalSecurityConfiguration indexed under hudson.Extension
+[INFO] hudson.security.GlobalSecurityConfiguration.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.security.HudsonPrivateSecurityRealm.Details.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.security.HudsonPrivateSecurityRealm.ManageUserLinks indexed under hudson.Extension
+[INFO] hudson.security.HudsonPrivateSecurityRealm.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.security.LegacyAuthorizationStrategy.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.security.LegacySecurityRealm.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.security.SecurityRealm.None.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.security.WhoAmI indexed under hudson.Extension
+[INFO] hudson.security.csrf.DefaultCrumbIssuer.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.security.csrf.DefaultCrumbIssuer.ExcludeSessionIdAdministrativeMonitor indexed under hudson.Extension
+[INFO] hudson.security.csrf.GlobalCrumbIssuerConfiguration indexed under hudson.Extension
+[INFO] hudson.slaves.ChannelPinger indexed under hudson.Extension
+[INFO] hudson.slaves.ComputerRetentionWork indexed under hudson.Extension
+[INFO] hudson.slaves.ConnectionActivityMonitor indexed under hudson.Extension
+[INFO] hudson.slaves.DumbSlave.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.slaves.EnvironmentVariablesNodeProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.slaves.JNLPLauncher.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.slaves.NodeProvisioner.StandardStrategyImpl indexed under hudson.Extension
+[INFO] hudson.slaves.NodeProvisioner.NodeProvisionerInvoker indexed under hudson.Extension
+[INFO] hudson.slaves.RetentionStrategy.Always.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.slaves.RetentionStrategy.Demand.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.slaves.SimpleScheduledRetentionStrategy.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.tasks.ArtifactArchiver.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.tasks.ArtifactArchiver.Migrator indexed under hudson.Extension
+[INFO] hudson.tasks.BatchFile.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.tasks.BuildTrigger.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.tasks.BuildTrigger.DescriptorImpl.ItemListenerImpl indexed under hudson.Extension
+[INFO] hudson.tasks.Fingerprinter.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.tasks.LogRotator.LRDescriptor indexed under hudson.Extension
+[INFO] hudson.tasks.Maven.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.tasks.Maven.MavenInstallation.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.tasks.Maven.MavenInstaller.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.tasks.Shell.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.tasks._maven.Maven3MojoNote.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.tasks._maven.MavenErrorNote.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.tasks._maven.MavenMojoNote.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.tasks._maven.MavenWarningNote.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.tools.BatchCommandInstaller.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.tools.CommandInstaller.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.tools.InstallSourceProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.tools.InstallerTranslator indexed under hudson.Extension
+[INFO] hudson.tools.ToolLocationNodeProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.tools.ZipExtractionInstaller.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.triggers.SCMTrigger.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.triggers.SCMTrigger.AdministrativeMonitorImpl indexed under hudson.Extension
+[INFO] hudson.triggers.SlowTriggerAdminMonitor indexed under hudson.Extension
+[INFO] hudson.triggers.TimerTrigger.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.triggers.Trigger.Cron indexed under hudson.Extension
+[INFO] hudson.util.DoubleLaunchChecker indexed under hudson.Extension
+[INFO] hudson.util.DoubleLaunchChecker.Schedule indexed under hudson.Extension
+[INFO] hudson.views.BuildButtonColumn.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.views.DefaultMyViewsTabBar.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.views.DefaultViewsTabBar.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.views.GlobalDefaultViewConfiguration indexed under hudson.Extension
+[INFO] hudson.views.JobColumn.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.views.LastDurationColumn.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.views.LastFailureColumn.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.views.LastStableColumn.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.views.LastSuccessColumn.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.views.MyViewsTabBar.GlobalConfigurationImpl indexed under hudson.Extension
+[INFO] hudson.views.StatusColumn.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.views.StatusFilter.StatusFilterDescriptor indexed under hudson.Extension
+[INFO] hudson.views.ViewsTabBar.GlobalConfigurationImpl indexed under hudson.Extension
+[INFO] hudson.views.WeatherColumn.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.widgets.BuildHistoryWidget.FactoryImpl indexed under hudson.Extension
+[INFO] hudson.widgets.HistoryWidget.FactoryImpl indexed under hudson.Extension
+[INFO] jenkins.DailyCheck indexed under hudson.Extension
+[INFO] jenkins.I18n indexed under hudson.Extension
+[INFO] jenkins.UserAgentURLConnectionDecorator indexed under hudson.Extension
+[INFO] jenkins.agent.LogTabFactory indexed under hudson.Extension
+[INFO] jenkins.agent.OverviewTabFactory indexed under hudson.Extension
+[INFO] jenkins.agents.CloudSet.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.agents.CloudsLink indexed under hudson.Extension
+[INFO] jenkins.agents.WebSocketAgents indexed under hudson.Extension
+[INFO] jenkins.appearance.AppearanceCategory indexed under hudson.Extension
+[INFO] jenkins.appearance.AppearanceGlobalConfiguration indexed under hudson.Extension
+[INFO] jenkins.cli.SafeRestartCommand indexed under hudson.Extension
+[INFO] jenkins.cli.StopBuildsCommand indexed under hudson.Extension
+[INFO] jenkins.cli.listeners.DefaultCLIListener indexed under hudson.Extension
+[INFO] jenkins.console.ConsoleUrlProviderGlobalConfiguration indexed under hudson.Extension
+[INFO] jenkins.console.ConsoleUrlProviderUserProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.console.DefaultConsoleUrlProvider.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.diagnosis.HsErrPidList indexed under hudson.Extension
+[INFO] jenkins.diagnosis.MemoryUsageMonitorAction indexed under hudson.Extension
+[INFO] jenkins.diagnostics.CompletedInitializationMonitor indexed under hudson.Extension
+[INFO] jenkins.diagnostics.CompletedInitializationMonitor.HealthCheckImpl indexed under hudson.Extension
+[INFO] jenkins.diagnostics.ControllerExecutorsAgents indexed under hudson.Extension
+[INFO] jenkins.diagnostics.ControllerExecutorsNoAgents indexed under hudson.Extension
+[INFO] jenkins.diagnostics.RootUrlNotSetMonitor indexed under hudson.Extension
+[INFO] jenkins.diagnostics.SecurityIsOffMonitor indexed under hudson.Extension
+[INFO] jenkins.diagnostics.URICheckEncodingMonitor indexed under hudson.Extension
+[INFO] jenkins.fingerprints.FileFingerprintStorage indexed under hudson.Extension
+[INFO] jenkins.fingerprints.FileFingerprintStorage.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.fingerprints.GlobalFingerprintConfiguration indexed under hudson.Extension
+[INFO] jenkins.formelementpath.FormElementPathPageDecorator indexed under hudson.Extension
+[INFO] jenkins.health.HealthCheckAction indexed under hudson.Extension
+[INFO] jenkins.install.InstallState.UNKNOWN indexed under hudson.Extension
+[INFO] jenkins.install.InstallState.RUNNING indexed under hudson.Extension
+[INFO] jenkins.install.InstallState.INITIAL_SETUP_COMPLETED indexed under hudson.Extension
+[INFO] jenkins.install.InstallState.CREATE_ADMIN_USER indexed under hudson.Extension
+[INFO] jenkins.install.InstallState.CONFIGURE_INSTANCE indexed under hudson.Extension
+[INFO] jenkins.install.InstallState.INITIAL_PLUGINS_INSTALLING indexed under hudson.Extension
+[INFO] jenkins.install.InstallState.INITIAL_SECURITY_SETUP indexed under hudson.Extension
+[INFO] jenkins.install.InstallState.NEW indexed under hudson.Extension
+[INFO] jenkins.install.InstallState.RESTART indexed under hudson.Extension
+[INFO] jenkins.install.InstallState.UPGRADE indexed under hudson.Extension
+[INFO] jenkins.install.InstallState.DOWNGRADE indexed under hudson.Extension
+[INFO] jenkins.install.SetupWizard indexed under hudson.Extension
+[INFO] jenkins.job.OverviewTabFactory indexed under hudson.Extension
+[INFO] jenkins.management.AdministrativeMonitorsConfiguration indexed under hudson.Extension
+[INFO] jenkins.management.CliLink indexed under hudson.Extension
+[INFO] jenkins.management.ConfigureLink indexed under hudson.Extension
+[INFO] jenkins.management.ConsoleLink indexed under hudson.Extension
+[INFO] jenkins.management.ManagementLinkSearchItemProvider indexed under hudson.Extension
+[INFO] jenkins.management.NodesLink indexed under hudson.Extension
+[INFO] jenkins.management.PluginsAvailableLink indexed under hudson.Extension
+[INFO] jenkins.management.PluginsDownloadProgressLink indexed under hudson.Extension
+[INFO] jenkins.management.PluginsInstalledLink indexed under hudson.Extension
+[INFO] jenkins.management.PluginsLink indexed under hudson.Extension
+[INFO] jenkins.management.PluginsUpdatesLink indexed under hudson.Extension
+[INFO] jenkins.management.ReloadLink indexed under hudson.Extension
+[INFO] jenkins.management.ShutdownLink indexed under hudson.Extension
+[INFO] jenkins.management.StatisticsLink indexed under hudson.Extension
+[INFO] jenkins.management.SystemInfoLink indexed under hudson.Extension
+[INFO] jenkins.management.SystemLogLink indexed under hudson.Extension
+[INFO] jenkins.model.ArtifactManagerConfiguration indexed under hudson.Extension
+[INFO] jenkins.model.AssetManager indexed under hudson.Extension
+[INFO] jenkins.model.BackgroundGlobalBuildDiscarder indexed under hudson.Extension
+[INFO] jenkins.model.BuildDiscarderProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.model.BuildDiscarderProperty.ConditionallyHidden indexed under hudson.Extension
+[INFO] jenkins.model.BuiltInNodeMigration indexed under hudson.Extension
+[INFO] jenkins.model.CoreEnvironmentContributor indexed under hudson.Extension
+[INFO] jenkins.model.DefaultSimplePageDecorator indexed under hudson.Extension
+[INFO] jenkins.model.DefaultUserCanonicalIdResolver indexed under hudson.Extension
+[INFO] jenkins.model.GlobalBuildDiscarderConfiguration indexed under hudson.Extension
+[INFO] jenkins.model.GlobalBuildDiscarderListener indexed under hudson.Extension
+[INFO] jenkins.model.GlobalComputerRetentionCheckIntervalConfiguration indexed under hudson.Extension
+[INFO] jenkins.model.GlobalConfigurationCategory.Unclassified indexed under hudson.Extension
+[INFO] jenkins.model.GlobalConfigurationCategory.Security indexed under hudson.Extension
+[INFO] jenkins.model.GlobalNodePropertiesConfiguration indexed under hudson.Extension
+[INFO] jenkins.model.GlobalPluginConfiguration indexed under hudson.Extension
+[INFO] jenkins.model.GlobalProjectNamingStrategyConfiguration indexed under hudson.Extension
+[INFO] jenkins.model.GlobalQuietPeriodConfiguration indexed under hudson.Extension
+[INFO] jenkins.model.GlobalSCMRetryCountConfiguration indexed under hudson.Extension
+[INFO] jenkins.model.IdStrategy.CaseInsensitive.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.model.IdStrategy.CaseSensitive.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.model.IdStrategy.CaseSensitiveEmailAddress.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.model.Jenkins.EnforceSlaveAgentPortAdministrativeMonitor indexed under hudson.Extension
+[INFO] jenkins.model.Jenkins.DescriptorImpl.INSTANCE indexed under hudson.Extension
+[INFO] jenkins.model.Jenkins.MasterRestartNotifyier indexed under hudson.Extension
+[INFO] jenkins.model.JenkinsLocationConfiguration indexed under hudson.Extension
+[INFO] jenkins.model.JobGlobalBuildDiscarderStrategy.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.model.Nodes.ScheduleMaintenanceAfterSavingNode indexed under hudson.Extension
+[INFO] jenkins.model.ParameterizedJobMixIn.ParameterizedJob.ParameterizedDetailFactory indexed under hudson.Extension
+[INFO] jenkins.model.PeepholePermalink.DefaultCache indexed under hudson.Extension
+[INFO] jenkins.model.PeepholePermalink.RunListenerImpl indexed under hudson.Extension
+[INFO] jenkins.model.PeopleRedirect.TransientFactory indexed under hudson.Extension
+[INFO] jenkins.model.ProjectNamingStrategy.DefaultProjectNamingStrategy.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.model.ProjectNamingStrategy.PatternProjectNamingStrategy.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.model.RenameAction.TransientActionFactoryImpl indexed under hudson.Extension
+[INFO] jenkins.model.SimpleGlobalBuildDiscarderStrategy.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.model.TransientActionFactory.Cache indexed under hudson.Extension
+[INFO] jenkins.model.Uptime indexed under hudson.Extension
+[INFO] jenkins.model.agent.BuildHistoryAction indexed under hudson.Extension
+[INFO] jenkins.model.agent.ConfigureAgentAction.Factory indexed under hudson.Extension
+[INFO] jenkins.model.agent.HelpAction indexed under hudson.Extension
+[INFO] jenkins.model.agent.LoadStatisticsAction indexed under hudson.Extension
+[INFO] jenkins.model.agent.ScriptConsoleAction indexed under hudson.Extension
+[INFO] jenkins.model.agent.SystemInfoAction indexed under hudson.Extension
+[INFO] jenkins.model.dashboard.BuiltInDashboardTabs indexed under hudson.Extension
+[INFO] jenkins.model.dashboard.RecentRuns indexed under hudson.Extension
+[INFO] jenkins.model.dashboard.RecentRuns.ItemTracker indexed under hudson.Extension
+[INFO] jenkins.model.details.GeneralDetailGroup indexed under hudson.Extension
+[INFO] jenkins.model.experimentalflags.NewAgentPageUserExperimentalFlag indexed under hudson.Extension
+[INFO] jenkins.model.experimentalflags.NewBuildPageUserExperimentalFlag indexed under hudson.Extension
+[INFO] jenkins.model.experimentalflags.NewDashboardPageUserExperimentalFlag indexed under hudson.Extension
+[INFO] jenkins.model.experimentalflags.NewJobPageUserExperimentalFlag indexed under hudson.Extension
+[INFO] jenkins.model.experimentalflags.NewManageJenkinsUserExperimentalFlag indexed under hudson.Extension
+[INFO] jenkins.model.experimentalflags.UserExperimentalFlagsProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.model.identity.IdentityRootAction indexed under hudson.Extension
+[INFO] jenkins.model.item_category.ItemCategory.UncategorizedCategory indexed under hudson.Extension
+[INFO] jenkins.model.item_category.NestedProjectsCategory indexed under hudson.Extension
+[INFO] jenkins.model.item_category.StandaloneProjectsCategory indexed under hudson.Extension
+[INFO] jenkins.model.job.BuildJobAction.Factory indexed under hudson.Extension
+[INFO] jenkins.model.job.BuildTimeTrendAction.Factory indexed under hudson.Extension
+[INFO] jenkins.model.job.ConfigureJobAction.Factory indexed under hudson.Extension
+[INFO] jenkins.model.job.PermalinksAction.Factory indexed under hudson.Extension
+[INFO] jenkins.model.job.WorkspaceAction.Factory indexed under hudson.Extension
+[INFO] jenkins.model.label.ConfigureLabelAction.Factory indexed under hudson.Extension
+[INFO] jenkins.model.label.LoadStatisticsAction indexed under hudson.Extension
+[INFO] jenkins.model.lazy.BuildReference.DefaultHolderFactory indexed under hudson.Extension
+[INFO] jenkins.model.lazy.LazyBuildMixIn.ItemListenerImpl indexed under hudson.Extension
+[INFO] jenkins.model.menu.action.DeleteAction.JobFactory indexed under hudson.Extension
+[INFO] jenkins.model.menu.action.DeleteAction.RunFactory indexed under hudson.Extension
+[INFO] jenkins.model.menu.action.DeleteAction.ViewFactory indexed under hudson.Extension
+[INFO] jenkins.model.menu.action.DeleteAction.AgentFactory indexed under hudson.Extension
+[INFO] jenkins.model.navigation.SearchAction indexed under hudson.Extension
+[INFO] jenkins.model.navigation.UserAction indexed under hudson.Extension
+[INFO] jenkins.model.queue.ItemDeletion indexed under hudson.Extension
+[INFO] jenkins.model.run.EditRunAction indexed under hudson.Extension
+[INFO] jenkins.model.run.KeepRunAction indexed under hudson.Extension
+[INFO] jenkins.model.run.StopRunAction indexed under hudson.Extension
+[INFO] jenkins.model.view.AtomFeedAction.Factory indexed under hudson.Extension
+[INFO] jenkins.model.view.BuildHistoryAction.Factory indexed under hudson.Extension
+[INFO] jenkins.model.view.EditViewAction.Factory indexed under hudson.Extension
+[INFO] jenkins.model.view.FingerprintCheckAction.Factory indexed under hudson.Extension
+[INFO] jenkins.model.view.LegendAction.Factory indexed under hudson.Extension
+[INFO] jenkins.model.view.NewItemAction.Factory indexed under hudson.Extension
+[INFO] jenkins.model.view.ProjectRelationshipAction.Factory indexed under hudson.Extension
+[INFO] jenkins.monitor.JavaVersionRecommendationAdminMonitor indexed under hudson.Extension
+[INFO] jenkins.monitor.OperatingSystemEndOfLifeAdminMonitor indexed under hudson.Extension
+[INFO] jenkins.mvn.DefaultGlobalSettingsProvider.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.mvn.DefaultSettingsProvider.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.mvn.FilePathGlobalSettingsProvider.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.mvn.FilePathSettingsProvider.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.mvn.GlobalMavenConfig indexed under hudson.Extension
+[INFO] jenkins.run.ChangesTabFactory indexed under hudson.Extension
+[INFO] jenkins.run.ConsoleTabFactory indexed under hudson.Extension
+[INFO] jenkins.run.OverviewTabFactory indexed under hudson.Extension
+[INFO] jenkins.scm.DefaultSCMCheckoutStrategyImpl.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.search.SearchGroup.UnclassifiedSearchGroup indexed under hudson.Extension
+[INFO] jenkins.search.SearchGroup.TabSearchGroup indexed under hudson.Extension
+[INFO] jenkins.search.SearchGroup.ItemSearchGroup indexed under hudson.Extension
+[INFO] jenkins.search.SearchGroup.RunSearchGroup indexed under hudson.Extension
+[INFO] jenkins.search.SearchGroup.ComputerSearchGroup indexed under hudson.Extension
+[INFO] jenkins.search.SearchGroup.ViewSearchGroup indexed under hudson.Extension
+[INFO] jenkins.search.SearchGroup.UserSearchGroup indexed under hudson.Extension
+[INFO] jenkins.search.SearchGroup.ManagementLinkSearchGroup indexed under hudson.Extension
+[INFO] jenkins.search.SearchGroup.LogSearchGroup indexed under hudson.Extension
+[INFO] jenkins.security.ApiCrumbExclusion indexed under hudson.Extension
+[INFO] jenkins.security.ApiTokenProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.security.BasicHeaderApiTokenAuthenticator indexed under hudson.Extension
+[INFO] jenkins.security.BasicHeaderRealPasswordAuthenticator indexed under hudson.Extension
+[INFO] jenkins.security.BasicPasswordComplexityRule.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.security.CustomClassFilter.Static indexed under hudson.Extension
+[INFO] jenkins.security.CustomClassFilter.Contributed indexed under hudson.Extension
+[INFO] jenkins.security.ExtendedReadSecretRedaction indexed under hudson.Extension
+[INFO] jenkins.security.FrameOptionsPageDecorator indexed under hudson.Extension
+[INFO] jenkins.security.LastGrantedAuthoritiesProperty.SecurityListenerImpl indexed under hudson.Extension
+[INFO] jenkins.security.LastGrantedAuthoritiesProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.security.NonePasswordComplexityRule.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.security.QueueItemAuthenticatorConfiguration indexed under hudson.Extension
+[INFO] jenkins.security.QueueItemAuthenticatorConfiguration.ProviderImpl indexed under hudson.Extension
+[INFO] jenkins.security.ResourceDomainConfiguration indexed under hudson.Extension
+[INFO] jenkins.security.ResourceDomainFilter indexed under hudson.Extension
+[INFO] jenkins.security.ResourceDomainRecommendation indexed under hudson.Extension
+[INFO] jenkins.security.ResourceDomainRootAction indexed under hudson.Extension
+[INFO] jenkins.security.SecureRequester.Default indexed under hudson.Extension
+[INFO] jenkins.security.UpdateSiteWarningsConfiguration indexed under hudson.Extension
+[INFO] jenkins.security.UpdateSiteWarningsMonitor indexed under hudson.Extension
+[INFO] jenkins.security.UserDetailsCache indexed under hudson.Extension
+[INFO] jenkins.security.apitoken.ApiTokenPropertyConfiguration indexed under hudson.Extension
+[INFO] jenkins.security.apitoken.ApiTokenPropertyDisabledDefaultAdministrativeMonitor indexed under hudson.Extension
+[INFO] jenkins.security.apitoken.ApiTokenPropertyEnabledNewLegacyAdministrativeMonitor indexed under hudson.Extension
+[INFO] jenkins.security.apitoken.LegacyApiTokenAdministrativeMonitor indexed under hudson.Extension
+[INFO] jenkins.security.csp.AvatarContributor indexed under hudson.Extension
+[INFO] jenkins.security.csp.impl.BaseContributor indexed under hudson.Extension
+[INFO] jenkins.security.csp.impl.CompatibleContributor indexed under hudson.Extension
+[INFO] jenkins.security.csp.impl.CspConfiguration indexed under hudson.Extension
+[INFO] jenkins.security.csp.impl.CspConfiguration.ConfigurationHeaderDecider indexed under hudson.Extension
+[INFO] jenkins.security.csp.impl.CspDecorator indexed under hudson.Extension
+[INFO] jenkins.security.csp.impl.CspRecommendation indexed under hudson.Extension
+[INFO] jenkins.security.csp.impl.DevelopmentHeaderDecider indexed under hudson.Extension
+[INFO] jenkins.security.csp.impl.LoggingReceiver indexed under hudson.Extension
+[INFO] jenkins.security.csp.impl.ReportingAction indexed under hudson.Extension
+[INFO] jenkins.security.csp.impl.ReportingAction.CrumbExclusionImpl indexed under hudson.Extension
+[INFO] jenkins.security.csp.impl.SystemPropertyHeaderDecider indexed under hudson.Extension
+[INFO] jenkins.security.csp.impl.UserAvatarContributor indexed under hudson.Extension
+[INFO] jenkins.security.csrf.CSRFAdministrativeMonitor indexed under hudson.Extension
+[INFO] jenkins.security.s2m.AdminWhitelistRule indexed under hudson.Extension
+[INFO] jenkins.security.s2m.CallableDirectionChecker.ChannelConfiguratorImpl indexed under hudson.Extension
+[INFO] jenkins.security.seed.UserSeedProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.security.seed.UserSeedSecurityListener indexed under hudson.Extension
+[INFO] jenkins.security.stapler.StaticRoutingDecisionProvider indexed under hudson.Extension
+[INFO] jenkins.slaves.DefaultJnlpSlaveReceiver indexed under hudson.Extension
+[INFO] jenkins.slaves.IOHubProvider indexed under hudson.Extension
+[INFO] jenkins.slaves.JnlpSlaveAgentProtocol4 indexed under hudson.Extension
+[INFO] jenkins.slaves.NioChannelSelector indexed under hudson.Extension
+[INFO] jenkins.slaves.RemotingWorkDirSettings.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.slaves.StandardOutputSwapper indexed under hudson.Extension
+[INFO] jenkins.slaves.restarter.JnlpSlaveRestarterInstaller indexed under hudson.Extension
+[INFO] jenkins.slaves.restarter.UnixSlaveRestarter indexed under hudson.Extension
+[INFO] jenkins.slaves.restarter.WinswSlaveRestarter indexed under hudson.Extension
+[INFO] jenkins.slaves.systemInfo.ClassLoaderStatisticsSlaveInfo indexed under hudson.Extension
+[INFO] jenkins.slaves.systemInfo.EnvVarsSlaveInfo indexed under hudson.Extension
+[INFO] jenkins.slaves.systemInfo.SystemPropertySlaveInfo indexed under hudson.Extension
+[INFO] jenkins.slaves.systemInfo.ThreadDumpSlaveInfo indexed under hudson.Extension
+[INFO] jenkins.tasks.SimpleBuildStep.LastBuildActionFactory indexed under hudson.Extension
+[INFO] jenkins.tasks.filters.EnvVarsFilterGlobalConfiguration indexed under hudson.Extension
+[INFO] jenkins.tasks.filters.impl.RetainVariablesLocalRule.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.telemetry.Correlator indexed under hudson.Extension
+[INFO] jenkins.telemetry.Telemetry.TelemetryReporter indexed under hudson.Extension
+[INFO] jenkins.telemetry.impl.ContentSecurityPolicy indexed under hudson.Extension
+[INFO] jenkins.telemetry.impl.DistributedBuilds indexed under hudson.Extension
+[INFO] jenkins.telemetry.impl.JavaSystemProperties indexed under hudson.Extension
+[INFO] jenkins.telemetry.impl.OptionalPermissions indexed under hudson.Extension
+[INFO] jenkins.telemetry.impl.PasswordMasking indexed under hudson.Extension
+[INFO] jenkins.telemetry.impl.SecurityConfiguration indexed under hudson.Extension
+[INFO] jenkins.telemetry.impl.SecuritySystemProperties indexed under hudson.Extension
+[INFO] jenkins.telemetry.impl.StaplerDispatches indexed under hudson.Extension
+[INFO] jenkins.telemetry.impl.Uptime indexed under hudson.Extension
+[INFO] jenkins.telemetry.impl.UserLanguages indexed under hudson.Extension
+[INFO] jenkins.telemetry.impl.UserLanguages.AcceptLanguageFilter indexed under hudson.Extension
+[INFO] jenkins.tools.GlobalToolConfiguration indexed under hudson.Extension
+[INFO] jenkins.tools.ToolConfigurationCategory indexed under hudson.Extension
+[INFO] jenkins.triggers.ReverseBuildTrigger.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.triggers.ReverseBuildTrigger.RunListenerImpl indexed under hudson.Extension
+[INFO] jenkins.triggers.ReverseBuildTrigger.ItemListenerImpl indexed under hudson.Extension
+[INFO] jenkins.util.DefaultScriptListener indexed under hudson.Extension
+[INFO] jenkins.util.SystemProperties.AgentCopier indexed under hudson.Extension
+[INFO] jenkins.views.JenkinsHeader indexed under hudson.Extension
+[INFO] jenkins.views.ViewsTabBarUserProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] jenkins.websocket.WebSocketEcho indexed under hudson.Extension
+[INFO] jenkins.widgets.BuildQueueWidget.ViewFactoryImpl indexed under hudson.Extension
+[INFO] jenkins.widgets.BuildQueueWidget.ComputerSetFactoryImpl indexed under hudson.Extension
+[INFO] jenkins.widgets.DescriptionHistoryPageEntryDecorator indexed under hudson.Extension
+[INFO] jenkins.widgets.ExecutorsWidget.ViewFactoryImpl indexed under hudson.Extension
+[INFO] jenkins.widgets.ExecutorsWidget.ComputerFactoryImpl indexed under hudson.Extension
+[INFO] jenkins.widgets.ExecutorsWidget.ComputerSetFactoryImpl indexed under hudson.Extension
+[INFO] jenkins.widgets.JenkinsWidgetFactory indexed under hudson.Extension
+[WARNING] Working around MCOMPILER-97
+[INFO] Writing META-INF/services/org.kohsuke.stapler.interceptor.RequirePOST$ErrorCustomizer
+[INFO] Writing META-INF/services/org.kohsuke.stapler.EvaluationTrace$ApplicationTracer
+[INFO] Writing META-INF/services/org.kohsuke.stapler.HttpResponses$ErrorCustomizer
+[INFO] Writing META-INF/services/org.kohsuke.stapler.LocaleDrivenResourceProvider
+[INFO] Writing META-INF/services/javax.annotation.processing.Processor
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/ProxyConfiguration.java:[134,12] Generating hudson/ProxyConfiguration.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/logging/LogRecorder.java:[258,16] Generating hudson/logging/LogRecorder/Target.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/logging/LogRecorder.java:[110,12] Generating hudson/logging/LogRecorder.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/logging/LogRecorderManager.java:[108,12] Generating hudson/logging/LogRecorderManager.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/markup/EscapedMarkupFormatter.java:[44,12] Generating hudson/markup/EscapedMarkupFormatter.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/AllView.java:[71,12] Generating hudson/model/AllView.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/BooleanParameterDefinition.java:[50,12] Generating hudson/model/BooleanParameterDefinition.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/BooleanParameterValue.java:[41,12] Generating hudson/model/BooleanParameterValue.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ChoiceParameterDefinition.java:[73,12] Generating hudson/model/ChoiceParameterDefinition.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/FileParameterDefinition.java:[58,12] Generating hudson/model/FileParameterDefinition.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/FileParameterValue.java:[103,12] Generating hudson/model/FileParameterValue.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/JDK.java:[91,12] Generating hudson/model/JDK.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ListView.java:[120,12] Generating hudson/model/ListView.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/MyView.java:[54,12] Generating hudson/model/MyView.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/MyViewsProperty.java:[95,12] Generating hudson/model/MyViewsProperty.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ParametersDefinitionProperty.java:[84,12] Generating hudson/model/ParametersDefinitionProperty.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/PasswordParameterDefinition.java:[62,12] Generating hudson/model/PasswordParameterDefinition.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/PasswordParameterValue.java:[54,12] Generating hudson/model/PasswordParameterValue.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ProxyView.java:[60,12] Generating hudson/model/ProxyView.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/RunParameterDefinition.java:[74,12] Generating hudson/model/RunParameterDefinition.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/RunParameterValue.java:[41,12] Generating hudson/model/RunParameterValue.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/StringParameterDefinition.java:[53,12] Generating hudson/model/StringParameterDefinition.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/StringParameterValue.java:[48,12] Generating hudson/model/StringParameterValue.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/TextParameterDefinition.java:[46,12] Generating hudson/model/TextParameterDefinition.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/TextParameterValue.java:[35,12] Generating hudson/model/TextParameterValue.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/TimeZoneProperty.java:[39,12] Generating hudson/model/TimeZoneProperty.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateSite.java:[1296,16] Generating hudson/model/UpdateSite/Plugin.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/node_monitors/ArchitectureMonitor.java:[44,12] Generating hudson/node_monitors/ArchitectureMonitor.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/node_monitors/ClockMonitor.java:[50,12] Generating hudson/node_monitors/ClockMonitor.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/node_monitors/DiskSpaceMonitor.java:[49,12] Generating hudson/node_monitors/DiskSpaceMonitor.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/node_monitors/DiskSpaceMonitorNodeProperty.java:[24,12] Generating hudson/node_monitors/DiskSpaceMonitorNodeProperty.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/node_monitors/ResponseTimeMonitor.java:[50,12] Generating hudson/node_monitors/ResponseTimeMonitor.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/node_monitors/SwapSpaceMonitor.java:[52,12] Generating hudson/node_monitors/SwapSpaceMonitor.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/node_monitors/TemporarySpaceMonitor.java:[53,12] Generating hudson/node_monitors/TemporarySpaceMonitor.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/scm/NullSCM.java:[47,12] Generating hudson/scm/NullSCM.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/security/FullControlOnceLoggedInAuthorizationStrategy.java:[55,12] Generating hudson/security/FullControlOnceLoggedInAuthorizationStrategy.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/security/HudsonPrivateSecurityRealm.java:[152,12] Generating hudson/security/HudsonPrivateSecurityRealm.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/security/LegacyAuthorizationStrategy.java:[48,12] Generating hudson/security/LegacyAuthorizationStrategy.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/security/LegacySecurityRealm.java:[52,12] Generating hudson/security/LegacySecurityRealm.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/security/csrf/DefaultCrumbIssuer.java:[60,12] Generating hudson/security/csrf/DefaultCrumbIssuer.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/slaves/DumbSlave.java:[74,12] Generating hudson/slaves/DumbSlave.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/slaves/EnvironmentVariablesNodeProperty.java:[120,16] Generating hudson/slaves/EnvironmentVariablesNodeProperty/Entry.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/slaves/EnvironmentVariablesNodeProperty.java:[59,12] Generating hudson/slaves/EnvironmentVariablesNodeProperty.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/slaves/JNLPLauncher.java:[112,12] Generating hudson/slaves/JNLPLauncher.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/slaves/RetentionStrategy.java:[166,16] Generating hudson/slaves/RetentionStrategy/Always.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/slaves/RetentionStrategy.java:[205,16] Generating hudson/slaves/RetentionStrategy/Demand.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/slaves/SimpleScheduledRetentionStrategy.java:[74,12] Generating hudson/slaves/SimpleScheduledRetentionStrategy.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tasks/ArtifactArchiver.java:[123,34] Generating hudson/tasks/ArtifactArchiver.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tasks/BatchFile.java:[55,12] Generating hudson/tasks/BatchFile.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tasks/BuildTrigger.java:[115,12] Generating hudson/tasks/BuildTrigger.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tasks/Fingerprinter.java:[116,34] Generating hudson/tasks/Fingerprinter.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tasks/LogRotator.java:[118,12] Generating hudson/tasks/LogRotator.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tasks/Maven.java:[523,16] Generating hudson/tasks/Maven/MavenInstallation.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tasks/Maven.java:[765,16] Generating hudson/tasks/Maven/MavenInstaller.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tasks/Maven.java:[178,12] Generating hudson/tasks/Maven.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tasks/Shell.java:[66,12] Generating hudson/tasks/Shell.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tools/BatchCommandInstaller.java:[43,12] Generating hudson/tools/BatchCommandInstaller.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tools/CommandInstaller.java:[42,12] Generating hudson/tools/CommandInstaller.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tools/InstallSourceProperty.java:[49,12] Generating hudson/tools/InstallSourceProperty.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tools/ToolLocationNodeProperty.java:[160,16] Generating hudson/tools/ToolLocationNodeProperty/ToolLocation.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tools/ToolLocationNodeProperty.java:[58,12] Generating hudson/tools/ToolLocationNodeProperty.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tools/ZipExtractionInstaller.java:[71,12] Generating hudson/tools/ZipExtractionInstaller.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/triggers/SCMTrigger.java:[112,12] Generating hudson/triggers/SCMTrigger.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/triggers/TimerTrigger.java:[56,12] Generating hudson/triggers/TimerTrigger.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/views/BuildButtonColumn.java:[35,12] Generating hudson/views/BuildButtonColumn.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/views/DefaultMyViewsTabBar.java:[43,12] Generating hudson/views/DefaultMyViewsTabBar.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/views/DefaultViewsTabBar.java:[41,12] Generating hudson/views/DefaultViewsTabBar.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/views/JobColumn.java:[38,12] Generating hudson/views/JobColumn.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/views/LastDurationColumn.java:[34,12] Generating hudson/views/LastDurationColumn.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/views/LastFailureColumn.java:[34,12] Generating hudson/views/LastFailureColumn.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/views/LastStableColumn.java:[34,12] Generating hudson/views/LastStableColumn.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/views/LastSuccessColumn.java:[34,12] Generating hudson/views/LastSuccessColumn.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/views/StatusColumn.java:[40,12] Generating hudson/views/StatusColumn.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/views/StatusFilter.java:[52,12] Generating hudson/views/StatusFilter.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/views/WeatherColumn.java:[34,12] Generating hudson/views/WeatherColumn.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/console/ConsoleUrlProviderUserProperty.java:[51,12] Generating jenkins/console/ConsoleUrlProviderUserProperty.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/console/DefaultConsoleUrlProvider.java:[45,12] Generating jenkins/console/DefaultConsoleUrlProvider.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/fingerprints/FileFingerprintStorage.java:[77,12] Generating jenkins/fingerprints/FileFingerprintStorage.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/BuildDiscarderProperty.java:[45,12] Generating jenkins/model/BuildDiscarderProperty.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/IdStrategy.java:[199,16] Generating jenkins/model/IdStrategy/CaseInsensitive.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/IdStrategy.java:[242,16] Generating jenkins/model/IdStrategy/CaseSensitive.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/IdStrategy.java:[289,16] Generating jenkins/model/IdStrategy/CaseSensitiveEmailAddress.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/JobGlobalBuildDiscarderStrategy.java:[43,12] Generating jenkins/model/JobGlobalBuildDiscarderStrategy.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/ProjectNamingStrategy.java:[114,16] Generating jenkins/model/ProjectNamingStrategy/DefaultProjectNamingStrategy.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/ProjectNamingStrategy.java:[166,16] Generating jenkins/model/ProjectNamingStrategy/PatternProjectNamingStrategy.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/SimpleGlobalBuildDiscarderStrategy.java:[45,12] Generating jenkins/model/SimpleGlobalBuildDiscarderStrategy.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/experimentalflags/UserExperimentalFlagsProperty.java:[52,12] Generating jenkins/model/experimentalflags/UserExperimentalFlagsProperty.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/mvn/DefaultGlobalSettingsProvider.java:[19,12] Generating jenkins/mvn/DefaultGlobalSettingsProvider.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/mvn/DefaultSettingsProvider.java:[19,12] Generating jenkins/mvn/DefaultSettingsProvider.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/mvn/FilePathGlobalSettingsProvider.java:[20,12] Generating jenkins/mvn/FilePathGlobalSettingsProvider.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/mvn/FilePathSettingsProvider.java:[21,12] Generating jenkins/mvn/FilePathSettingsProvider.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/scm/DefaultSCMCheckoutStrategyImpl.java:[15,12] Generating jenkins/scm/DefaultSCMCheckoutStrategyImpl.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/security/ApiTokenProperty.java:[124,12] Generating jenkins/security/ApiTokenProperty.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/security/BasicPasswordComplexityRule.java:[52,12] Generating jenkins/security/BasicPasswordComplexityRule.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/security/NonePasswordComplexityRule.java:[43,12] Generating jenkins/security/NonePasswordComplexityRule.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/slaves/RemotingWorkDirSettings.java:[62,12] Generating jenkins/slaves/RemotingWorkDirSettings.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/tasks/filters/impl/RetainVariablesLocalRule.java:[77,12] Generating jenkins/tasks/filters/impl/RetainVariablesLocalRule.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/triggers/ReverseBuildTrigger.java:[106,12] Generating jenkins/triggers/ReverseBuildTrigger.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/util/ServerTcpPort.java:[17,12] Generating jenkins/util/ServerTcpPort.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/views/ViewsTabBarUserProperty.java:[47,12] Generating jenkins/views/ViewsTabBarUserProperty.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/InterruptedBuildAction.java:[43,8] Generating jenkins/model/InterruptedBuildAction.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/BooleanParameterValue.java:[36,8] Generating hudson/model/BooleanParameterValue.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/management/Badge.java:[58,8] Generating jenkins/management/Badge.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/util/ListBoxModel.java:[99,8] Generating hudson/util/ListBoxModel.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/View.java:[155,17] Generating hudson/model/View.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/node_monitors/SwapSpaceMonitor.java:[159,19] Generating hudson/node_monitors/SwapSpaceMonitor/MemoryUsage2.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Fingerprint.java:[84,8] Generating hudson/model/Fingerprint.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateCenter.java:[1535,21] Generating hudson/model/UpdateCenter/UpdateCenterJob.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/PluginWrapper.java:[455,25] Generating hudson/PluginWrapper/Dependency.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ParameterValue.java:[79,17] Generating hudson/model/ParameterValue.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateSite.java:[740,19] Generating hudson/model/UpdateSite/Entry.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/node_monitors/ResponseTimeMonitor.java:[164,25] Generating hudson/node_monitors/ResponseTimeMonitor/Data.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Queue.java:[2345,28] Generating hudson/model/Queue/Item.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/AbstractProject.java:[142,17] Generating hudson/model/AbstractProject.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/PluginWrapper.java:[112,8] Generating hudson/PluginWrapper.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/util/ClockDifference.java:[39,14] Generating hudson/util/ClockDifference.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateSite.java:[975,18] Generating hudson/model/UpdateSite/Warning.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Node.java:[108,17] Generating hudson/model/Node.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Cause.java:[412,19] Generating hudson/model/Cause/UserCause.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/search/Search.java:[370,19] Generating hudson/search/Search/Item.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/menu/Group.java:[10,8] Generating jenkins/model/menu/Group.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Computer.java:[179,31] Generating hudson/model/Computer.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Fingerprint.java:[89,19] Generating hudson/model/Fingerprint/BuildPtr.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Run.java:[1370,12] Generating hudson/model/Run/Artifact.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/HealthReport.java:[51,8] Generating hudson/model/HealthReport.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateCenter.java:[165,8] Generating hudson/model/UpdateCenter.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ComputerSet.java:[94,14] Generating hudson/model/ComputerSet.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/labels/LabelAtom.java:[76,8] Generating hudson/model/labels/LabelAtom.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateCenter.java:[1938,21] Generating hudson/model/UpdateCenter/DownloadJob.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateCenter.java:[1672,16] Generating hudson/model/UpdateCenter/RestartJenkinsJob/Pending.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Queue.java:[2776,25] Generating hudson/model/Queue/WaitingItem.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/PluginManager.java:[205,17] Generating hudson/PluginManager.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Label.java:[92,17] Generating hudson/model/Label.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/menu/event/DropdownEvent.java:[15,15] Generating jenkins/model/menu/event/DropdownEvent.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateCenter.java:[2555,18] Generating hudson/model/UpdateCenter/CompleteBatchJob.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/views/ListViewColumn.java:[75,17] Generating hudson/views/ListViewColumn.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Cause.java:[72,17] Generating hudson/model/Cause.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/security/WhoAmI.java:[30,8] Generating hudson/security/WhoAmI.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/TimeSeries.java:[42,14] Generating hudson/model/TimeSeries.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/scm/ChangeLogSet.java:[55,17] Generating hudson/scm/ChangeLogSet.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Job.java:[162,17] Generating hudson/model/Job.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Fingerprint.java:[967,25] Generating hudson/model/Fingerprint/RangeItem.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Cause.java:[157,19] Generating hudson/model/Cause/UpstreamCause.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateCenter.java:[2292,12] Generating hudson/model/UpdateCenter/InstallationJob.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateCenter.java:[1666,25] Generating hudson/model/UpdateCenter/RestartJenkinsJob/RestartJenkinsJobStatus.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/CauseOfInterruption.java:[61,17] Generating jenkins/model/CauseOfInterruption.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateSite.java:[1204,18] Generating hudson/model/UpdateSite/Plugin.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ParametersDefinitionProperty.java:[76,8] Generating hudson/model/ParametersDefinitionProperty.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/LoadStatistics.java:[75,17] Generating hudson/model/LoadStatistics.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Queue.java:[187,8] Generating hudson/model/Queue.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateSite.java:[107,8] Generating hudson/model/UpdateSite.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/OverallLoadStatistics.java:[43,8] Generating hudson/model/OverallLoadStatistics.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Cause.java:[538,19] Generating hudson/model/Cause/RemoteCause.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/User.java:[131,8] Generating hudson/model/User.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Actionable.java:[63,17] Generating hudson/model/Actionable.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/CauseAction.java:[45,8] Generating hudson/model/CauseAction.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/StringParameterValue.java:[41,8] Generating hudson/model/StringParameterValue.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Queue.java:[2901,25] Generating hudson/model/Queue/BuildableItem.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/menu/event/SplitButtonEvent.java:[15,14] Generating jenkins/model/menu/event/SplitButtonEvent.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/MultiStageTimeSeries.java:[70,8] Generating hudson/model/MultiStageTimeSeries.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/slaves/OfflineCause.java:[73,19] Generating hudson/slaves/OfflineCause/LegacyOfflineCause.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/search/UserSearchProperty.java:[14,8] Generating hudson/search/UserSearchProperty.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/util/ListBoxModel.java:[102,25] Generating hudson/util/ListBoxModel/Option.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ViewGroupMixIn.java:[61,17] Generating hudson/model/ViewGroupMixIn.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/scm/RunWithSCM.java:[50,8] Generating jenkins/scm/RunWithSCM.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/slaves/SlaveComputer.java:[112,8] Generating hudson/slaves/SlaveComputer.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/scm/SCM.java:[92,17] Generating hudson/scm/SCM.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/slaves/OfflineCause.java:[84,19] Generating hudson/slaves/OfflineCause/SimpleOfflineCause.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/AbstractBuild.java:[106,17] Generating hudson/model/AbstractBuild.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateCenter.java:[2092,25] Generating hudson/model/UpdateCenter/DownloadJob/InstallationStatus.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/item_category/Categories.java:[52,8] Generating jenkins/model/item_category/Categories.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/node_monitors/DiskSpaceMonitorDescriptor.java:[106,25] Generating hudson/node_monitors/DiskSpaceMonitorDescriptor/DiskSpace.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Fingerprint.java:[224,25] Generating hudson/model/Fingerprint/Range.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/ModelObjectWithContextMenu.java:[113,5] Generating jenkins/model/ModelObjectWithContextMenu/ContextMenu.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Queue.java:[2717,19] Generating hudson/model/Queue/StubItem.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/ModelObjectWithContextMenu.java:[398,5] Generating jenkins/model/ModelObjectWithContextMenu/MenuItem.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/RunParameterValue.java:[35,8] Generating hudson/model/RunParameterValue.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Queue.java:[2696,19] Generating hudson/model/Queue/StubTask.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Run.java:[181,17] Generating hudson/model/Run.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/scm/ChangeLogSet.java:[141,28] Generating hudson/scm/ChangeLogSet/Entry.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateCenter.java:[2585,25] Generating hudson/model/UpdateCenter/CompleteBatchJob/CompleteBatchJobStatus.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/menu/event/LinkEvent.java:[13,14] Generating jenkins/model/menu/event/LinkEvent.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Cause.java:[452,19] Generating hudson/model/Cause/UserIdCause.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/node_monitors/NodeMonitor.java:[72,17] Generating hudson/node_monitors/NodeMonitor.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/item_category/Category.java:[43,8] Generating jenkins/model/item_category/Category.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateCenter.java:[1619,12] Generating hudson/model/UpdateCenter/RestartJenkinsJob.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/menu/event/ConfirmationEvent.java:[14,14] Generating jenkins/model/menu/event/ConfirmationEvent.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/slaves/OfflineCause.java:[188,19] Generating hudson/slaves/OfflineCause/ByCLI.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/menu/event/JavaScriptEvent.java:[18,14] Generating jenkins/model/menu/event/JavaScriptEvent.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/security/csrf/CrumbIssuer.java:[50,17] Generating hudson/security/csrf/CrumbIssuer.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/slaves/OfflineCause.java:[53,17] Generating hudson/slaves/OfflineCause.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/LoadStatistics.java:[407,19] Generating hudson/model/LoadStatistics/LoadStatisticsSnapshot.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Executor.java:[93,8] Generating hudson/model/Executor.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Queue.java:[2827,28] Generating hudson/model/Queue/NotWaitingItem.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/Jenkins.java:[357,8] Generating jenkins/model/Jenkins.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/RunParameterDefinition.java:[44,8] Generating hudson/model/RunParameterDefinition.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ChoiceParameterDefinition.java:[29,8] Generating hudson/model/ChoiceParameterDefinition.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/search/Search.java:[364,19] Generating hudson/search/Search/Result.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ParameterDefinition.java:[100,17] Generating hudson/model/ParameterDefinition.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/AbstractItem.java:[112,17] Generating hudson/model/AbstractItem.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ParametersAction.java:[67,8] Generating hudson/model/ParametersAction.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Fingerprint.java:[341,25] Generating hudson/model/Fingerprint/RangeSet.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Queue.java:[2999,25] Generating hudson/model/Queue/LeftItem.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ListView.java:[541,31] Generating hudson/model/ListView/DescriptorImpl/doCheckIncludeRegex.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/markup/MarkupFormatter.java:[128,25] Generating hudson/markup/MarkupFormatter/doPreviewDescription.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/DirectlyModifiableView.java:[67,18] Generating hudson/model/DirectlyModifiableView/doAddJobToView.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/security/csp/impl/CspRecommendation.java:[70,17] Generating jenkins/security/csp/impl/CspRecommendation/doAct.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Run.java:[2293,17] Generating hudson/model/Run/doBuildTimestamp.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/security/ResourceDomainConfiguration.java:[88,27] Generating jenkins/security/ResourceDomainConfiguration/doCheckUrl.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/AbstractProject.java:[2043,41] Generating hudson/model/AbstractProject/AbstractProjectDescriptor/doAutoCompleteUpstreamProjects.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/triggers/SCMTrigger.java:[377,31] Generating hudson/triggers/SCMTrigger/DescriptorImpl/doCheckPollingThreadCount.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ParametersDefinitionProperty.java:[155,17] Generating hudson/model/ParametersDefinitionProperty/_doBuild.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/PluginManager.java:[2031,40] Generating hudson/PluginManager/doCheckPluginUrl.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tasks/BatchFile.java:[127,31] Generating hudson/tasks/BatchFile/DescriptorImpl/doCheckUnstableReturn.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/JenkinsLocationConfiguration.java:[202,27] Generating jenkins/model/JenkinsLocationConfiguration/doCheckUrl.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/agents/CloudSet.java:[192,27] Generating jenkins/agents/CloudSet/doCheckName.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/security/csp/impl/CspConfiguration.java:[101,27] Generating jenkins/security/csp/impl/CspConfiguration/doCheckEnforce.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/ParameterizedJobMixIn.java:[206,23] Generating jenkins/model/ParameterizedJobMixIn/doBuild.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/monitor/OperatingSystemEndOfLifeAdminMonitor.java:[256,25] Generating jenkins/monitor/OperatingSystemEndOfLifeAdminMonitor/doAct.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tools/AbstractCommandInstaller.java:[93,31] Generating hudson/tools/AbstractCommandInstaller/Descriptor/doCheckCommand.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/View.java:[888,27] Generating hudson/model/View/doCheckJobName.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/LoadStatistics.java:[260,17] Generating hudson/model/LoadStatistics/doGraphSvg.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/DirectlyModifiableView.java:[76,18] Generating hudson/model/DirectlyModifiableView/doRemoveJobFromView.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ProxyView.java:[145,27] Generating hudson/model/ProxyView/doViewExistsCheck.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Slave.java:[662,31] Generating hudson/model/Slave/SlaveDescriptor/doCheckRemoteFS.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/View.java:[920,23] Generating hudson/model/View/doItemCategories.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Job.java:[1780,25] Generating hudson/model/Job/doBuildTimeTrendData.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/View.java:[996,25] Generating hudson/model/View/doBuildList.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tasks/BuildTrigger.java:[438,41] Generating hudson/tasks/BuildTrigger/DescriptorImpl/doAutoCompleteChildProjects.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/AbstractProject.java:[711,27] Generating hudson/model/AbstractProject/doCheckRetryCount.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/security/ApiTokenProperty.java:[602,29] Generating jenkins/security/ApiTokenProperty/DescriptorImpl/doGenerateNewToken.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/logging/LogRecorderManager.java:[253,25] Generating hudson/logging/LogRecorderManager/doConfigLogger.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/install/SetupWizard.java:[424,25] Generating jenkins/install/SetupWizard/doConfigureInstance.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/BuildTimelineWidget.java:[66,25] Generating hudson/model/BuildTimelineWidget/doData.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Api.java:[104,17] Generating hudson/model/Api/doXml.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tasks/Fingerprinter.java:[347,31] Generating hudson/tasks/Fingerprinter/DescriptorImpl/doCheckTargets.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/agents/CloudSet.java:[209,30] Generating jenkins/agents/CloudSet/doCreate.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/PluginManager.java:[1457,25] Generating hudson/PluginManager/doPluginsSearch.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/Jenkins.java:[5028,27] Generating jenkins/model/Jenkins/doCheckViewName.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/ProxyConfiguration.java:[522,31] Generating hudson/ProxyConfiguration/DescriptorImpl/doCheckPort.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/security/ApiTokenProperty.java:[776,29] Generating jenkins/security/ApiTokenProperty/DescriptorImpl/doRevokeAllExcept.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/ProxyConfiguration.java:[569,31] Generating hudson/ProxyConfiguration/DescriptorImpl/doValidateProxy.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/logging/LogRecorderManager.java:[222,27] Generating hudson/logging/LogRecorderManager/doCheckNewName.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/slaves/SimpleScheduledRetentionStrategy.java:[277,31] Generating hudson/slaves/SimpleScheduledRetentionStrategy/DescriptorImpl/doCheck.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Executor.java:[856,25] Generating hudson/model/Executor/doStopBuild.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/triggers/ReverseBuildTrigger.java:[204,41] Generating jenkins/triggers/ReverseBuildTrigger/DescriptorImpl/doAutoCompleteUpstreamProjects.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/BuiltInNodeMigration.java:[54,17] Generating jenkins/model/BuiltInNodeMigration/doAct.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/triggers/ReverseBuildTrigger.java:[208,31] Generating jenkins/triggers/ReverseBuildTrigger/DescriptorImpl/doCheckUpstreamProjects.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Computer.java:[1429,25] Generating hudson/model/Computer/doToggleOffline.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ComputerSet.java:[376,30] Generating hudson/model/ComputerSet/doDoCreateItem.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/ParameterizedJobMixIn.java:[244,23] Generating jenkins/model/ParameterizedJobMixIn/doBuildWithParameters.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tools/ToolInstallerDescriptor.java:[74,27] Generating hudson/tools/ToolInstallerDescriptor/doCheckLabel.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/security/ApiTokenProperty.java:[707,29] Generating jenkins/security/ApiTokenProperty/DescriptorImpl/doRename.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/AbstractItem.java:[258,25] Generating hudson/model/AbstractItem/doConfirmRename.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/triggers/TimerTrigger.java:[90,31] Generating hudson/triggers/TimerTrigger/DescriptorImpl/doCheckSpec.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Slave.java:[655,31] Generating hudson/model/Slave/SlaveDescriptor/doCheckNumExecutors.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/Jenkins.java:[4181,25] Generating jenkins/model/Jenkins/doQuietDown.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tools/ToolDescriptor.java:[175,27] Generating hudson/tools/ToolDescriptor/doCheckHome.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/AbstractProject.java:[2036,31] Generating hudson/model/AbstractProject/AbstractProjectDescriptor/doCheckCustomWorkspace.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/search/Search.java:[171,17] Generating hudson/search/Search/doSuggest.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Computer.java:[1444,25] Generating hudson/model/Computer/doChangeOfflineCause.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tasks/ArtifactArchiver.java:[363,31] Generating hudson/tasks/ArtifactArchiver/DescriptorImpl/doCheckArtifacts.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/LoadStatistics.java:[247,23] Generating hudson/model/LoadStatistics/doGraph.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/dashboard/ItemListTab.java:[358,17] Generating jenkins/model/dashboard/ItemListTab/doItems.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/security/ApiTokenProperty.java:[673,29] Generating jenkins/security/ApiTokenProperty/DescriptorImpl/doAddFixedToken.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/security/apitoken/ApiTokenPropertyEnabledNewLegacyAdministrativeMonitor.java:[61,25] Generating jenkins/security/apitoken/ApiTokenPropertyEnabledNewLegacyAdministrativeMonitor/doAct.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/Jenkins.java:[5011,27] Generating jenkins/model/Jenkins/doDefaultJDKCheck.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/security/ResourceDomainRecommendation.java:[67,25] Generating jenkins/security/ResourceDomainRecommendation/doAct.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/logging/LogRecorderManager.java:[210,25] Generating hudson/logging/LogRecorderManager/doNewLogRecorder.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/security/HudsonPrivateSecurityRealm.java:[921,35] Generating hudson/security/HudsonPrivateSecurityRealm/Details/DescriptorImpl/doCheckPassword.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/RunParameterDefinition.java:[157,41] Generating hudson/model/RunParameterDefinition/DescriptorImpl/doAutoCompleteProjectName.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ViewDescriptor.java:[89,37] Generating hudson/model/ViewDescriptor/doAutoCompleteCopyNewItemFrom.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/search/Search.java:[155,17] Generating hudson/search/Search/doSuggestOpenSearch.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/security/apitoken/ApiTokenPropertyDisabledDefaultAdministrativeMonitor.java:[61,25] Generating jenkins/security/apitoken/ApiTokenPropertyDisabledDefaultAdministrativeMonitor/doAct.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/AbstractProject.java:[2060,41] Generating hudson/model/AbstractProject/AbstractProjectDescriptor/doAutoCompleteLabel.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/Jenkins.java:[4643,25] Generating jenkins/model/Jenkins/doSafeRestart.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Hudson.java:[245,27] Generating hudson/model/Hudson/doFieldCheck.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/Jenkins.java:[5385,27] Generating jenkins/model/Jenkins/doCheckDisplayName.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/TimeZoneProperty.java:[108,31] Generating hudson/model/TimeZoneProperty/DescriptorImpl/doCheckTimeZoneName.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/TopLevelItemDescriptor.java:[295,27] Generating hudson/model/TopLevelItemDescriptor/doCheckDisplayNameOrNull.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/PluginManager.java:[2050,40] Generating hudson/PluginManager/doCheckUpdateSiteUrl.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tasks/Fingerprinter.java:[343,31] Generating hudson/tasks/Fingerprinter/DescriptorImpl/doCheck.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/markup/MarkupFormatter.java:[145,25] Generating hudson/markup/MarkupFormatter/previewsNowNeedPostForSecurity2153.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/ProjectNamingStrategy.java:[213,35] Generating jenkins/model/ProjectNamingStrategy/PatternProjectNamingStrategy/DescriptorImpl/doCheckNamePattern.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tasks/Shell.java:[245,31] Generating hudson/tasks/Shell/DescriptorImpl/doCheckShell.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/AbstractProject.java:[2011,31] Generating hudson/model/AbstractProject/AbstractProjectDescriptor/doCheckAssignedLabelString.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/ProxyConfiguration.java:[563,31] Generating hudson/ProxyConfiguration/DescriptorImpl/doCheckSecretPassword.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ChoiceParameterDefinition.java:[230,31] Generating hudson/model/ChoiceParameterDefinition/DescriptorImpl/doCheckChoices.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/security/ApiTokenProperty.java:[738,29] Generating jenkins/security/ApiTokenProperty/DescriptorImpl/doRevoke.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/logging/LogRecorder.java:[194,37] Generating hudson/logging/LogRecorder/doAutoCompleteLoggerName.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/AbstractProject.java:[2019,31] Generating hudson/model/AbstractProject/AbstractProjectDescriptor/doCheckLabel.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ComputerSet.java:[498,41] Generating hudson/model/ComputerSet/DescriptorImpl/doAutoCompleteCopyNewItemFrom.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/security/csrf/DefaultCrumbIssuer.java:[190,29] Generating hudson/security/csrf/DefaultCrumbIssuer/ExcludeSessionIdAdministrativeMonitor/doAct.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/diagnosis/HudsonHomeDiskUsageMonitor.java:[70,25] Generating hudson/diagnosis/HudsonHomeDiskUsageMonitor/doAct.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/AbstractProject.java:[2053,41] Generating hudson/model/AbstractProject/AbstractProjectDescriptor/doAutoCompleteAssignedLabelString.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/security/HudsonPrivateSecurityRealm.java:[1232,31] Generating hudson/security/HudsonPrivateSecurityRealm/DescriptorImpl/doCheckAllowsSignup.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/PluginManager.java:[1848,25] Generating hudson/PluginManager/doSiteConfigure.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/triggers/TimerTrigger.java:[83,31] Generating hudson/triggers/TimerTrigger/DescriptorImpl/doCheck.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/tools/AbstractCommandInstaller.java:[101,31] Generating hudson/tools/AbstractCommandInstaller/Descriptor/doCheckToolHome.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/logging/LogRecorder.java:[177,27] Generating hudson/logging/LogRecorder/doCheckName.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/MyViewsProperty.java:[218,27] Generating hudson/model/MyViewsProperty/doViewExistsCheck.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/ProxyConfiguration.java:[557,31] Generating hudson/ProxyConfiguration/DescriptorImpl/doCheckUserName.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/ComputerSet.java:[293,30] Generating hudson/model/ComputerSet/doCreateItem.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/agents/CloudSet.java:[262,30] Generating jenkins/agents/CloudSet/doDoCreate.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/tasks/filters/impl/RetainVariablesLocalRule.java:[195,31] Generating jenkins/tasks/filters/impl/RetainVariablesLocalRule/DescriptorImpl/doCheckRetainCharacteristicEnvVars.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/AbstractItem.java:[278,36] Generating hudson/model/AbstractItem/doCheckNewName.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/security/UpdateSiteWarningsMonitor.java:[147,25] Generating jenkins/security/UpdateSiteWarningsMonitor/doForward.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/diagnosis/ReverseProxySetupMonitor.java:[77,25] Generating hudson/diagnosis/ReverseProxySetupMonitor/doTest.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/slaves/SlaveComputer.java:[808,25] Generating hudson/slaves/SlaveComputer/doDoDisconnect.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/slaves/SlaveComputer.java:[795,30] Generating hudson/slaves/SlaveComputer/doSubmitDescription.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/Queue.java:[782,25] Generating hudson/model/Queue/doCancelItem.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/jenkins/model/JenkinsLocationConfiguration.java:[213,27] Generating jenkins/model/JenkinsLocationConfiguration/doCheckAdminAddress.stapler
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/triggers/SCMTrigger.java:[384,31] Generating hudson/triggers/SCMTrigger/DescriptorImpl/doCheckScmpoll_spec.stapler
+[WARNING] unknown enum constant javax.annotation.meta.When.MAYBE
+  reason: class file for javax.annotation.meta.When not found
+[WARNING] unknown enum constant javax.annotation.meta.When.ALWAYS
+[WARNING] unknown enum constant javax.annotation.meta.When.UNKNOWN
+[WARNING] Working around MCOMPILER-97
+[WARNING] unknown enum constant javax.annotation.meta.When.MAYBE
+  reason: class file for javax.annotation.meta.When not found
+[WARNING] unknown enum constant javax.annotation.meta.When.ALWAYS
+[WARNING] unknown enum constant javax.annotation.meta.When.UNKNOWN
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateSite.java: Some input files use or override a deprecated API.
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateSite.java: Recompile with -Xlint:deprecation for details.
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateSite.java: Some input files use unchecked or unsafe operations.
+[INFO] /home/runner/work/jenkins/jenkins/core/src/main/java/hudson/model/UpdateSite.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- bridge-method-injector:1.32:process (default) @ jenkins-core ---
+[INFO] 
+[INFO] --- access-modifier-checker:1.35:enforce (default) @ jenkins-core ---
+[INFO] Skipping access modifier checks
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ jenkins-core ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ jenkins-core ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ jenkins-core ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- antrun:3.2.0:run (strip-license-comments) @ jenkins-core ---
+[INFO] Skipping Antrun execution
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ jenkins-core ---
+[INFO] Building jar: /home/runner/work/jenkins/jenkins/core/target/jenkins-core-2.595-SNAPSHOT.jar
+[INFO] 
+[INFO] --- hpi:3.1838.va_13472137a_6a_:record-core-location (default) @ jenkins-core ---
+[INFO] 
+[INFO] >>> spotbugs:4.10.4.1:check (spotbugs) > :spotbugs @ jenkins-core >>>
+[INFO] 
+[INFO] --- spotbugs:4.10.4.1:spotbugs (spotbugs) @ jenkins-core ---
+[INFO] Spotbugs plugin skipped
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.10.4.1:spotbugs report goal
+[INFO] 
+[INFO] <<< spotbugs:4.10.4.1:check (spotbugs) < :spotbugs @ jenkins-core <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.10.4.1:check (spotbugs) @ jenkins-core ---
+[INFO] Spotbugs plugin skipped
+[INFO] 
+[INFO] --- spotless:3.10.2:check (spotless) @ jenkins-core ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ jenkins-core ---
+[INFO] Installing /home/runner/work/jenkins/jenkins/core/target/jenkins-core-2.595-SNAPSHOT.pom to /home/runner/.m2/repository/org/jenkins-ci/main/jenkins-core/2.595-SNAPSHOT/jenkins-core-2.595-SNAPSHOT.pom
+[INFO] Installing /home/runner/work/jenkins/jenkins/core/target/jenkins-core-2.595-SNAPSHOT.jar to /home/runner/.m2/repository/org/jenkins-ci/main/jenkins-core/2.595-SNAPSHOT/jenkins-core-2.595-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------------< org.jenkins-ci.main:jenkins-war >-------------------
+[INFO] Building Jenkins war 2.595-SNAPSHOT                                [7/7]
+[INFO]   from war/pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ jenkins-war ---
+[INFO] 
+[INFO] --- buildnumber:3.2.0:create (default) @ jenkins-war ---
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (display-info) @ jenkins-war ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-banned-dependencies) @ jenkins-war ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (validate) @ jenkins-war ---
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (check-junit-imports) @ jenkins-war ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (default) @ jenkins-war ---
+[INFO] Skipping remote resources execution.
+[INFO] 
+[INFO] --- dependency:3.11.0:list (list-dependencies) @ jenkins-war ---
+[INFO] Can't extract module name from groovy-all-2.4.21.jar: Provider class moduleName=groovy-all not in JAR file groovy-all-2.4.21.jar
+[INFO] Can't extract module name from windows-package-checker-1.2.jar: windows.package.checker: Invalid module name: 'package' is not a Java identifier
+[INFO] 
+[INFO] --- dependency:3.11.0:copy (resgen) @ jenkins-war ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ jenkins-war ---
+[INFO] Copying 129 resources from src/main/resources to target/classes
+[INFO] skip non existing resourceDirectory /home/runner/work/jenkins/jenkins/war/src/filter/resources
+[INFO] 
+[INFO] --- flatten:1.8.0:flatten (flatten) @ jenkins-war ---
+[INFO] Generating flattened POM of project org.jenkins-ci.main:jenkins-war:war:2.595-SNAPSHOT...
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ jenkins-war ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/classes
+[WARNING] unknown enum constant javax.annotation.meta.When.ALWAYS
+  reason: class file for javax.annotation.meta.When not found
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ jenkins-war ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ jenkins-war ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.6.0:test (default-test) @ jenkins-war ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- antrun:3.2.0:run (classes-copy) @ jenkins-war ---
+[INFO] Executing tasks
+[INFO]      [move] Moving 1 file to /home/runner/work/jenkins/jenkins/war/target/jenkins
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- war:3.5.1:war (default-war) @ jenkins-war ---
+[INFO] Packaging webapp
+[INFO] Assembling webapp [jenkins-war] in [/home/runner/work/jenkins/jenkins/war/target/jenkins]
+[INFO] Processing war project
+[INFO] Copying webapp resources [/home/runner/work/jenkins/jenkins/war/src/main/webapp]
+[INFO] Building war: /home/runner/work/jenkins/jenkins/war/target/jenkins.war
+[INFO] 
+[INFO] >>> spotbugs:4.10.4.1:check (spotbugs) > :spotbugs @ jenkins-war >>>
+[INFO] 
+[INFO] --- spotbugs:4.10.4.1:spotbugs (spotbugs) @ jenkins-war ---
+[INFO] Spotbugs plugin skipped
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.10.4.1:spotbugs report goal
+[INFO] 
+[INFO] <<< spotbugs:4.10.4.1:check (spotbugs) < :spotbugs @ jenkins-war <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.10.4.1:check (spotbugs) @ jenkins-war ---
+[INFO] Spotbugs plugin skipped
+[INFO] 
+[INFO] --- spotless:3.10.2:check (spotless) @ jenkins-war ---
+[INFO] Spotless check skipped
+[INFO] 
+[INFO] --- install:3.1.4:install (default-install) @ jenkins-war ---
+[INFO] Installing /home/runner/work/jenkins/jenkins/war/target/jenkins-war-2.595-SNAPSHOT.pom to /home/runner/.m2/repository/org/jenkins-ci/main/jenkins-war/2.595-SNAPSHOT/jenkins-war-2.595-SNAPSHOT.pom
+[INFO] Installing /home/runner/work/jenkins/jenkins/war/target/jenkins.war to /home/runner/.m2/repository/org/jenkins-ci/main/jenkins-war/2.595-SNAPSHOT/jenkins-war-2.595-SNAPSHOT.war
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Jenkins main module 2.595-SNAPSHOT:
+[INFO] 
+[INFO] Jenkins main module ................................ SUCCESS [01:09 min]
+[INFO] Jenkins BOM ........................................ SUCCESS [  0.035 s]
+[INFO] Internal SPI for WebSocket ......................... SUCCESS [  5.947 s]
+[INFO] Jetty 12 (EE 9) implementation for WebSocket ....... SUCCESS [  1.320 s]
+[INFO] Jenkins cli ........................................ SUCCESS [ 18.786 s]
+[INFO] Jenkins core ....................................... SUCCESS [ 32.697 s]
+[INFO] Jenkins war ........................................ SUCCESS [  7.373 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:27 min
+[INFO] Finished at: 2026-12-13T14:37:33Z
+[INFO] ------------------------------------------------------------------------
