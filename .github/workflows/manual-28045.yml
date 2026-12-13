@@ -86,7 +86,7 @@ jobs:
             sleep 8
 
             jcmd $PID Thread.print > $OUT/threaddump-$v-1.txt
-            HEX=$(grep -B30 'hudson.cli.ConsoleCommand.run' $OUT/threaddump-$v-1.txt | grep -o 'nid=0x[0-9a-f]*' | tail -1 | cut -d= -f2)
+            HEX=$(grep -B30 'hudson.cli.ConsoleCommand.run' $OUT/threaddump-$v-1.txt | grep -oE 'nid=(0x)?[0-9a-f]+' | tail -1 | cut -d= -f2)   # JDK 21 prints nid in decimal
             TID=$((HEX))
             A=$(ticks $PID $TID); P0=$(awk '{print $14+$15}' /proc/$PID/stat)
             sleep 20
