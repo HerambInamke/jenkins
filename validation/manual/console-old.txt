@@ -1,0 +1,7 @@
+Started from command line by anonymous
+Running as SYSTEM
+Building in workspace /tmp/tmp.yktvfEidFY/workspace/quiet
+[quiet] $ /bin/sh -xe /tmp/jenkins3236382361422388419.sh
++ echo start
+start
++ sleep 60
