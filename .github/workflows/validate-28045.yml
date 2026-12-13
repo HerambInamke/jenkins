@@ -1,11 +1,6 @@
 name: Validate fix for 28045
 
 on:
-  push:
-    branches:
-      - ci/28045-validation
-    paths-ignore:
-      - "validation/**"
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,115 @@
+name: Manual check of console -f on a running controller (28045)
+
+on:
+  push:
+    branches:
+      - ci/28045-validation
+    paths:
+      - ".github/workflows/manual-28045.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  manual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Build jenkins.war with the fix and with the old loop
+        run: |
+          set -euo pipefail
+          F=core/src/main/java/hudson/cli/ConsoleCommand.java
+          FIX=$(git log -1 --format=%H -- $F)
+          mvn -B -ntp -q -am -pl war,bom -Pquick-build clean install
+          cp war/target/jenkins.war /tmp/fixed.war
+          git checkout "$FIX~1" -- $F
+          grep -q "TODO should sleep as in Run.writeWholeLogTo" $F
+          mvn -B -ntp -q -am -pl war,bom -Pquick-build clean install
+          cp war/target/jenkins.war /tmp/old.war
+          git checkout HEAD -- $F
+          git diff --quiet HEAD -- $F
+          ls -l /tmp/fixed.war /tmp/old.war
+
+      - name: Follow a quiet build with console -f (old loop, then fix)
+        run: |
+          set -euo pipefail
+          OUT=validation/manual
+          mkdir -p $OUT
+          HZ=$(getconf CLK_TCK)
+          cat > /tmp/job.xml <<'XML'
+          <?xml version='1.1' encoding='UTF-8'?>
+          <project>
+            <builders>
+              <hudson.tasks.Shell>
+                <command>echo start; sleep 60; echo done</command>
+              </hudson.tasks.Shell>
+            </builders>
+          </project>
+          XML
+          sed -i 's/^          //' /tmp/job.xml
+
+          ticks() { awk '{print $14+$15}' "/proc/$1/task/$2/stat"; }
+
+          for v in old fixed; do
+            echo "===== $v =====" | tee -a $OUT/summary.txt
+            export JENKINS_HOME=$(mktemp -d)
+            java -Djenkins.install.runSetupWizard=false -jar /tmp/$v.war --httpPort=8080 > $OUT/jenkins-$v.log 2>&1 &
+            PID=$!
+            for i in $(seq 1 120); do curl -sf -o /dev/null http://localhost:8080/api/json && break; sleep 2; done
+            curl -sf -o /tmp/jenkins-cli.jar http://localhost:8080/jnlpJars/jenkins-cli.jar
+            CLI="java -jar /tmp/jenkins-cli.jar -s http://localhost:8080/"
+            $CLI create-job quiet < /tmp/job.xml
+            $CLI build quiet
+            for i in $(seq 1 60); do curl -sf http://localhost:8080/job/quiet/1/api/json | grep -q '"building":true' && break; sleep 1; done
+            sleep 3   # let the build print "start" and go quiet in "sleep 60"
+
+            T0=$(date +%s)
+            $CLI console quiet 1 -f > $OUT/console-$v.txt 2>&1 &
+            CPID=$!
+            sleep 8
+
+            jcmd $PID Thread.print > $OUT/threaddump-$v-1.txt
+            HEX=$(grep -B30 'hudson.cli.ConsoleCommand.run' $OUT/threaddump-$v-1.txt | grep -o 'nid=0x[0-9a-f]*' | tail -1 | cut -d= -f2)
+            TID=$((HEX))
+            A=$(ticks $PID $TID); P0=$(awk '{print $14+$15}' /proc/$PID/stat)
+            sleep 20
+            B=$(ticks $PID $TID); P1=$(awk '{print $14+$15}' /proc/$PID/stat)
+            jcmd $PID Thread.print > $OUT/threaddump-$v-2.txt
+
+            {
+              echo "console -f thread: nid=$HEX (tid $TID)"
+              echo "CPU used by that thread over 20 s of quiet build: $(awk -v d=$((B-A)) -v hz=$HZ 'BEGIN{printf "%.2f s (%.1f%% of one core)", d/hz, 100*d/hz/20}')"
+              echo "CPU used by the whole controller over the same 20 s: $(awk -v d=$((P1-P0)) -v hz=$HZ 'BEGIN{printf "%.2f s (%.1f%% of one core)", d/hz, 100*d/hz/20}')"
+              echo "thread dump of the console -f thread:"
+              awk -v RS= '/hudson.cli.ConsoleCommand.run/' $OUT/threaddump-$v-2.txt | head -14
+            } | tee -a $OUT/summary.txt
+
+            wait $CPID
+            T1=$(date +%s)
+            echo "console -f returned after $((T1-T0)) s with output:" | tee -a $OUT/summary.txt
+            sed -n '1,20p' $OUT/console-$v.txt | tee -a $OUT/summary.txt
+            echo | tee -a $OUT/summary.txt
+            kill $PID; wait $PID || true
+          done
+
+      - name: Commit results back to this branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > validation/manual/run.txt
+          echo "job status: ${{ job.status }}" >> validation/manual/run.txt
+          git add -f validation/manual
+          git commit -m "Manual check results for run ${{ github.run_id }}"
+          git push origin HEAD:ci/28045-validation
