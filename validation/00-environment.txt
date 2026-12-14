@@ -1,4 +1,4 @@
-commit under test: 813639d19623c2036931f7e0474d86e7b484a0de
+commit under test: b09edcf78ce184f55e6b82b8bb21f4b8d9058a29
 fix commit:        7c8aa3091f Stop `console -f` from busy-looping while the followed build is quiet
 runner:            Linux 7.0.0-1018-aws, 4 CPUs
 openjdk version "21.0.13.1" 2026-11-17 LTS

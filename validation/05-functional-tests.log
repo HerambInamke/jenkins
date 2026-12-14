@@ -1,0 +1,833 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< org.jenkins-ci.main:jenkins-test >------------------
+[INFO] Building Tests for Jenkins core 2.595-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- buildnumber:3.2.0:create (default) @ jenkins-test ---
+[INFO] Executing: /bin/sh -c cd '/home/runner/work/jenkins/jenkins/test' && 'git' 'rev-parse' '--show-prefix'
+[INFO] Working directory: /home/runner/work/jenkins/jenkins/test
+[INFO] Executing: /bin/sh -c cd '/home/runner/work/jenkins/jenkins/test' && 'git' 'status' '--porcelain' '.'
+[INFO] Working directory: /home/runner/work/jenkins/jenkins/test
+[INFO] Executing: /bin/sh -c cd '/home/runner/work/jenkins/jenkins/test' && 'git' 'rev-parse' '--verify' 'HEAD'
+[INFO] Working directory: /home/runner/work/jenkins/jenkins/test
+[INFO] Storing buildNumber: b09edcf78ce184f55e6b82b8bb21f4b8d9058a29 at timestamp: 1797228749705
+[INFO] Executing: /bin/sh -c cd '/home/runner/work/jenkins/jenkins/test' && 'git' 'symbolic-ref' 'HEAD'
+[INFO] Working directory: /home/runner/work/jenkins/jenkins/test
+[INFO] Storing scmBranch: ci/28045-validation-2
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (display-info) @ jenkins-test ---
+[INFO] Rule 0: io.jenkins.tools.incrementals.enforcer.RequireExtensionVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] Rule 2: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] Rule 3: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.dependency.RequireUpperBoundDeps passed
+[INFO] Rule 5: org.codehaus.mojo.extraenforcer.dependencies.EnforceBytecodeVersion passed
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (enforce-banned-dependencies) @ jenkins-test ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (validate) @ jenkins-test ---
+[INFO] Starting audit...
+Audit done.
+[INFO] You have 0 Checkstyle violations.
+[INFO] 
+[INFO] --- enforcer:3.7.0:enforce (check-junit-imports) @ jenkins-test ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (default) @ jenkins-test ---
+[INFO] Preparing remote bundle org.jvnet.hudson:license:1.0
+[INFO] Copying 0 resource from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ jenkins-test ---
+[INFO] skip non existing resourceDirectory /home/runner/work/jenkins/jenkins/test/src/main/resources
+[INFO] skip non existing resourceDirectory /home/runner/work/jenkins/jenkins/test/src/filter/resources
+[INFO] 
+[INFO] --- flatten:1.8.0:flatten (flatten) @ jenkins-test ---
+[INFO] Generating flattened POM of project org.jenkins-ci.main:jenkins-test:jar:2.595-SNAPSHOT...
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ jenkins-test ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- dependency:3.11.0:copy (old-remoting-for-test) @ jenkins-test ---
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ jenkins-test ---
+[INFO] Copying 403 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ jenkins-test ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 537 source files with javac [debug parameters release 21] to target/test-classes
+[WARNING] unknown enum constant javax.annotation.meta.When.MAYBE
+  reason: class file for javax.annotation.meta.When not found
+[WARNING] unknown enum constant javax.annotation.meta.When.ALWAYS
+[WARNING] unknown enum constant javax.annotation.meta.When.UNKNOWN
+[INFO] hudson.AbstractItemSecurity1114Test.BypassAccess indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.ExtensionFinderTest.FailingExtension indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.ExtensionFinderTest.InjectingExtension indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.ExtensionFinderTest.LegacyInjectingExtension indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.ExtensionFinderTest.BrokenExtension indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.ExtensionFinderTest.A indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.ExtensionFinderTest.B indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.ExtensionFinderTest.X indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.HtmlEscapeTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.PluginManagerCheckUpdateCenterTest.FailingWith502UpdateCenterAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.PluginManagerCheckUpdateCenterTest.FailingWithWrongJsonUpdateCenterAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.PluginManagerCheckUpdateCenterTest.ReturnRightJsonUpdateCenterAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.PluginManagerTest.ReturnPluginJpiAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.PluginManagerTest.SearchTokensUpdateCenter indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.PluginManagerTest.Security3037UpdateCenter indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.PluginManagerTest.NoWikiUpdateCenter indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.PluginManagerTest.Security3072JpiAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.ProxyConfigurationTest.Ping indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.RelativePathTest.Model.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.RelativePathTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.RelativePathTest.RootActionImpl.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.cli.BuildCommandTest.UnschedulingVetoer indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.cli.CLIActionTest.TestDiagnosticCommand indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.cli.CLIActionTest.LargeUploadCommand indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.cli.CLIActionTest.LargeDownloadCommand indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.cli.CLITest.NoJenkinsAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.cli.CLITest.CliProxyAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.cli.HelpCommandTest.ClassCommand indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.console.ConsoleAnnotatorTest.DemoAnnotatorFactory indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.console.ConsoleAnnotatorTest.DollarMark.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.console.ConsoleAnnotatorTest.JustToIncludeScript.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.console.ConsoleAnnotatorTest.JustToIncludeScriptAnnotator indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.console.ConsoleAnnotatorTest.PollingSCM.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.console.ConsoleAnnotatorTest.STATEFUL_ANNOTATOR indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.console.ConsoleLogFilterTest.Impl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.core.PluginManagerOverrideTest.BasicPluginManagerOverride indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.init.InitMilestoneTest.Initializers indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.jobs.CreateItemTest.ItemListenerImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.logging.LogRecorderManagerTest.DeletingLogRecorderListener indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.markup.MarkupFormatterTest.DummyMarkupImpl.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.AbstractBuildTest.ErroneousJobProperty.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.AbstractBuildTest.ThrowBuilder.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.AbstractItemTest.TestSaveableListener indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.AbstractProjectTest.MockBuildTriggerThrowsNPEOnStart.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ApiTest.CustomObject indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.AsyncPeriodicWorkTest.AsyncPeriodicWorkTestImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.CauseTest.FullNameChangingProject.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.DescriptorTest.D1.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.DescriptorTest.D2.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.DescriptorTest.B1.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.DescriptorTest.B2.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.DescriptorTest.builderA indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.DescriptorTest.builderB indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.DescriptorTest.d3a indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.DescriptorTest.d3b indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.DescriptorVisibilityFilterTest.TestSecurityRealm.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.DescriptorVisibilityFilterTest.TestSecurityRealm.HideDescriptor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.DescriptorVisibilityFilterTest.TestAuthStrategy.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.DescriptorVisibilityFilterTest.TestAuthStrategy.HideDescriptor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.DescriptorVisibilityFilterTest.Jenkins40545 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.DirectoryBrowserSupportTest.ContentAddressableStore indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.DirectoryBrowserSupportTest.ExternalArtifactManagerFactory.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.DirectoryBrowserSupportTest.SimulatedExternalArtifactManagerFactory.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.DirectoryBrowserSupportTest.EvilAgentRootAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.EnvironmentContributorTest.JobScopedInjection indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.FileParameterValuePersistenceTest.Block indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ItemGroupMixInTest.MockBuildWrapperThrowsError indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ItemGroupMixInTest.MockBuilderThrowsError indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ItemGroupMixInTest.MockBuildTriggerThrowsError indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ItemGroupMixInTest.MockPublisherThrowsError indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.JobPropertyTest.JobPropertyImpl.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.JobPropertyTest.JobPropertyWithConfigImpl.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.JobPropertyTest.InvisibleImpl.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.JobTest.PausingProject.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.JobTest.BlockingBuildNumberAssigner indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.JobTest.TabFactory indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ManagementLinkTest.InvisibleManagementLink indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.NodeTest.NodeListenerImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.NodeTest.LabelFinderImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.NodeTest.NodePropertyImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ParametersDefinitionPropertyTest.KrazyParameterDefinition.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ProjectTest.TransientActionFactoryImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ProjectTest.RequiresWorkspaceSCM indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ProjectTest.AlwaysChangedSCM indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ProjectTest.WorkspaceBrowserImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ProjectTest.SubTaskContributorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ProjectTest.DummyCloudImpl2 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.QueueTest.BlockingQueueTaskDispatcher indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.QueueTest.KillAllItems indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.QueueTest.KillBlockedItems indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.QueueTest.MyQueueTaskDispatcher indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.QueueTest.QueueSaveSniffer indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.QueueTest.BrokenAffinityKeyProject.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.RunTest.SaveableListenerImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.RunTest.FullNameChangingProject.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.RunTest.Mgr.Factory.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.RunTest.SlowMgr.Factory.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.Security3879Test.MapKeyEscapeRootAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.Security3915Test.NonColumnGadget.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.Security3926Test.TestProperty.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.SlaveTest.DynamicFilter indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.UpstreamCauseDetailTest.SampleTabFactory indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.UserPropertyTest.UserProperty1.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.UserPropertyTest.UserProperty2.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.UserPropertyTest.SetUserUserProperty.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.UserPropertyTest.InnerUserClass.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.UserTest.SomeUserProperty.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ViewDescriptorTest.RestrictiveFolder.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ViewDescriptorTest.CustomInvisibleProperty.CustomInvisibleDescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ViewDescriptorTest.CustomInvisibleProperty.CustomInvisibleDescriptorVisibilityFilterImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ViewJobTest.J.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ViewPropertyTest.ViewPropertyImpl.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ViewPropertyTest.InvisiblePropertyImpl.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ViewTest.PropertyImpl.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.ViewTest.CustomizableTLID indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.labels.LabelAtomPropertyTest.LabelAtomPropertyImpl.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.queue.BuildKeepsRunningWhenFaultySubTasksTest.FailingSubTaskContributor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.queue.LoadPredictorTest.LoadPredictorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.queue.MaintainCanTakeStrengtheningTest.FaultyNodeProperty indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.queue.QueueTaskDispatcherTest.MyQueueTaskDispatcher indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.queue.QueueTaskDispatcherTest.AnotherQueueTaskDispatcher indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.model.queue.WideExecutionTest.Contributor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.security.ACLTest.EitherPermission indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.security.AccessDeniedException3Test.Fails indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.security.GlobalSecurityConfigurationReadOnlyModeTest.FieldAuthorizationStrategy.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.security.HudsonPrivateSecurityRealmTest.SpySecurityListenerImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.security.SecurityRealmTest.OldSecurityRealm.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.security.csrf.CrumbExclusionTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.security.csrf.CrumbExclusionTest.CrumbExclusionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.slaves.CloudTest.CloudActionFactory indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.slaves.CloudTest.TaskCloudAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.slaves.CloudTest.ReportingCloudAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.slaves.NodePropertyTest.InvisibleProperty.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.slaves.NodePropertyTest.PropertyImpl.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.slaves.SlaveComputerTest.IOExceptionOnOnlineListener indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.slaves.SlaveComputerTest.RuntimeExceptionOnOnlineListener indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.slaves.SlaveComputerTest.ErrorOnOnlineListener indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.tasks.CommandInterpreterTest.TestCommandInterpreter.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.triggers.SCMTriggerTest.PollDecisionHandlerImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.triggers.SafeTimerTaskTest.LogSpammer indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.triggers.TriggerStartTest.MockTrigger.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.util.AlternativeUiTextProviderTest.Impl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.util.BootFailureTest.InduceBootFailure indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.util.BootFailureTest.PauseBoot indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.util.FormFieldValidatorTest.CodeMirrorStep.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.util.FormFieldValidatorTest.ValidatingDescribable.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.util.FormFillFailureSecurity4249Test.TestAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.util.ProcessTreeTest.VetoAllKilling indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.util.RobustReflectionConverterTest.AcceptOnlySpecificKeyword.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.util.RobustReflectionConverterTest.KeywordProperty.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.util.RobustReflectionConverterTest.TypeA.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.util.RobustReflectionConverterTest.TypeB.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.util.RobustReflectionConverterTest.JobPropertyWithPersistedList.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.util.RobustReflectionConverterTest.TypeWithCopyOnWriteList.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.util.RobustReflectionConverterTest.TypeWithPersistedList.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.util.XStream2AnnotationTest.AnnotatedProcessed indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.util.XStream2AnnotationTest.AnnotatedUnprocessed indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.util.XStream2AnnotationTest.Programmatic indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.widgets.HistoryWidgetTest.AlwaysDecorator indexed under org.jvnet.hudson.test.TestExtension
+[INFO] hudson.widgets.HistoryWidgetTest.FirstBuildOnlyDecorator indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.ExtensionFilterTest.Impl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.agents.JnlpProtocol4ProxyHandlerTest.Handler indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.appearance.AppearanceGlobalConfigurationTest.ManageRequiringConfig indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.appearance.AppearanceGlobalConfigurationTest.AdminRequiringConfig indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.bugs.Jenkins19124Test.Foo.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.cli.DefaultCLIListenerTest.ThrowsTestCommand indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.console.ConsoleUrlProviderTest.CustomConsoleUrlProvider.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.console.ConsoleUrlProviderTest.IgnoreAllRunsConsoleUrlProvider.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.health.HealthCheckActionTest.SuccessHealthCheck indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.health.HealthCheckActionTest.FailingHealthCheck indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.management.AdministrativeMonitorsDecoratorTest.ExecutionCounterNonSecAdministrativeMonitor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.management.AdministrativeMonitorsDecoratorTest.ExecutionCounterNonSecAdministrativeMonitor2 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.management.AdministrativeMonitorsDecoratorTest.ExecutionCounterSecAdministrativeMonitor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.management.AdministrativeMonitorsDecoratorTest.ManagerAdministrativeMonitor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.management.AdministrativeMonitorsDecoratorTest.ManagerOrSystemReaderAdministrativeMonitor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.management.ConfigureLinkTest.ActiveTestMonitor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.management.ConfigureLinkTest.SecurityTestMonitor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.management.ConfigureLinkTest.AnotherActiveTestMonitor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.management.ConfigureLinkTest.DisabledTargetTestMonitor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.management.ConfigureLinkTest.FakeActivationTestMonitor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.management.ConfigureLinkTest.PermissionTestMonitor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.ContextMenuTest.ActionFactory indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.ExtensionTypeHierarchyTest.Swan indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.ExtensionTypeHierarchyTest.Crow indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.JenkinsSystemReadAndManagePermissionTest.Config indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.JenkinsTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.JenkinsTest.ProtectedRootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.JenkinsTest.ReportError indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.JenkinsTest.IOExceptionOnOnlineListener indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.JenkinsTest.RuntimeExceptionOnOnlineListener indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.JenkinsTest.SaveableListenerImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.JenkinsTest.ProtectedRootAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.JenkinsTest.CheckInitialViewExtension indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.JenkinsTest.listenerMock indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.NodesTest.ListenerImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.NodesTest.SaveableListenerImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.NodesTest.VetoLoadingNodes indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.NodesTest.CheckSetNodes indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.ScriptListenerTest.DummyScriptUsageListener indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.Security3594Test.ActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.TransientActionFactoryTest.TestItemFactory indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.TransientActionFactoryTest.LazyFactory indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.TransientActionFactoryTest.OldFactory indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.TransientActionFactoryTest.AllFactory indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.dashboard.DashboardTest.StarredTabFactory indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.dashboard.FolderDashboardTest.ComputedGroup.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.dashboard.FolderDashboardTest.PluginTabFactory indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.experimentalflags.UserExperimentalFlagsPropertyTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.experimentalflags.UserExperimentalFlagsPropertyTest.Test1UserExperimentalFlag indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.experimentalflags.UserExperimentalFlagsPropertyTest.Test2UserExperimentalFlag indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.experimentalflags.UserExperimentalFlagsPropertyTest.Test3UserExperimentalFlag indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.model.view.ViewAppBarActionsTest.FolderActionFactory indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.scm.SCMCheckoutStrategyReadOnlyModeTest.FieldSCMCheckoutStrategy.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.scm.SCMCheckoutStrategyTest.TestSCMCheckoutStrategy.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.ApiCrumbExclusionTest.WhoAmI indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.BasicHeaderApiTokenAuthenticatorTest.RemoveDefaultSecurityListener indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.BasicHeaderProcessorTest.WhoAmI indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.BasicHeaderProcessorTest.SpySecurityListenerImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.ClassFilterImplTest.M2SBuilder.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.ClassFilterImplTest.S2MBuilder.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.ClassFilterImplTest.Config indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.RedactSecretJsonInErrorMessageSanitizerHtmlTest.TestPassword indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.RedactSecretJsonInErrorMessageSanitizerHtmlTest.TestSecretTextarea indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.RedactSecretJsonInErrorMessageSanitizerHtmlTest.TestDescribable.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.RedactSecretJsonInErrorMessageSanitizerHtmlTest.TestDescribablePage indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.RedactSecretJsonInErrorMessageSanitizerHtmlTest.TestStaplerPage indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.ResourceDomainTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.Security2761Test.ViewHolder indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.Security2776Test.ViewHolder indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.Security2777Test.ViewHolder indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.Security2779Test.ViewHolder indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.Security3030Test.StaplerRequest2FormAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.Security3030Test.MultipartFormDataParserAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.Security3135Test.ViewHolder indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.Security3448Test.UnsecuredNoFreestyleAuthorizationStrategy.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.Security3448Test.NotApplicableProject.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.Security3707Test.SafeVulnerableRootAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.Security3707Test.UnsafeVulnerableRootAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.Security380Test.JobListingUnprotectedRootAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.Security3878Test.ProgressiveAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.Security637Test.URLJobProperty.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.StackTraceSuppressionTest.ExceptionAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.SuspiciousRequestFilterTest.Foo indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.csp.impl.CspFilterTest.CountingContributor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.csp.impl.CspFilterTest.TestFilter indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.csp.impl.CspFilterTest.TestCrumbExclusion indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.csp.impl.CspFilterTest.TestFilterWithCustomCsp indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.csp.impl.CspFilterTest.TestFilterWithoutCsp indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.seed.UserSeedChangeListenerTest.TestUserSeedChangeListener indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.CustomRoutingDecisionProviderTest.XxxBlacklister indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.CustomRoutingDecisionProviderTest.OneMethodIsBlacklisted indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.DoActionFilterTest.TestAccessModifierUrl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.DoActionFilterTest.TestNewRulesOk indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.DoActionFilterTest.TestNewRulesOkDynamic indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.DoActionFilterTest.TestNewRulesOkIndex indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.DoActionFilterTest.TestNewRulesOkDoIndex indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.DoActionFilterTest.TestNewRulesNotOk indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.DoActionFilterTest.TestNewRulesNotOkSpecialCases indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.DoActionFilterTest.ABCase indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.DoActionFilterTest.IJCase indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.DynamicTest.Root indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.GetterMethodFilterTest.TestWithReturnJavaPlatformObject indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.GetterMethodFilterTest.TestWithReturnMultiple indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.GetterMethodFilterTest.TestWithReturnCoreObject indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.GetterMethodFilterTest.TestWithReturnPluginObject indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.GetterMethodFilterTest.TestWithReturnThirdPartyObject indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.GetterMethodFilterTest.TestWithReturnPrimitives indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.GetterMethodFilterTest.TestWithReturnWithinStaplerScope indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.PreventRoutingTest.TargetNull indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.PreventRoutingTest.TargetNewObject indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.PreventRoutingTest.NotARequest indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.Security400Test.Work indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.Security400Test.SemaphoredBuilder.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.Security867Test.RootAction1 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.Security867Test.RootAction3 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.StaplerDispatchValidatorTest.Jelly indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.StaplerDispatchValidatorTest.Groovy indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.StaplerDispatchValidatorTest.Annotated indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.StaplerDispatchValidatorTest.Whitelist indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.StaplerDispatchValidatorTest.Extended indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.StaplerRoutableActionTest.TestNewRulesRoutableAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.StaplerRoutableActionTest.TestNewRulesNonroutableAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.StaplerRoutableFieldTest.TestRootAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.StaplerRoutableGetterTest.TestRootAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.StaplerRoutableGetterTest.TestRootActionChild indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.StaticRoutingDecisionProviderTest.ContentProvider indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.StaticRoutingDecisionProviderTest.ActionWithWhitelist indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.StaticRoutingDecisionProviderTest.GetterWithWhitelist indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.StaticRoutingDecisionProviderTest.FieldWithWhitelist indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.TypedFilterTest.GetTarget1 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.TypedFilterTest.GetTarget2 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.TypedFilterTest.GetTarget3 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.TypedFilterTest.GetTarget4 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.TypedFilterTest.GetStaplerFallback1 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.TypedFilterTest.GetStaplerFallback2 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.TypedFilterTest.GetStaplerFallback3 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.TypedFilterTest.GetStaplerFallback4 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.TypedFilterTest.GetTypeImplementingStaplerProxy indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.TypedFilterTest.GetDynamic1 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.TypedFilterTest.GetDynamic2 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.TypedFilterTest.GetDynamic3 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.security.stapler.TypedFilterTest.GetDynamic4 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.slaves.OldRemotingAgentTest.RemoteConsoleNote.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.tasks.SimpleBuildStepTest.StepThatGetsEnvironmentContents.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.tasks.SimpleBuildWrapperTest.WrapperWithEnvOverride.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.tasks.SimpleBuildWrapperTest.WrapperWithEnvOverrideExpand.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.tasks.SimpleBuildWrapperTest.WrapperWithDisposer.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.tasks.SimpleBuildWrapperTest.PreCheckoutWrapperWithDisposer.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.tasks.SimpleBuildWrapperTest.InterruptedDisposerWrapper.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.tasks.SimpleBuildWrapperTest.WrapperWithLogger.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.telemetry.TelemetryTest.ExceptionThrowingTelemetry indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.telemetry.TelemetryTest.EmptyTelemetry indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.telemetry.TelemetryTest.DisabledFutureTelemetry indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.telemetry.TelemetryTest.DisabledPastTelemetry indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.telemetry.TelemetryTest.TestTelemetry indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.telemetry.TelemetryTest.NoCrumb indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.telemetry.TelemetryTest.TelemetryReceiver indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.telemetry.impl.ContentSecurityPolicyTest.TestContributor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.triggers.TriggerTest.DummyTrigger.BadTimerTriggerDescriptor1 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.triggers.TriggerTest.DummyTrigger.BadTimerTriggerDescriptor2 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.triggers.TriggerTest.DummyTrigger.BadTimerTriggerDescriptor3 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.triggers.TriggerTest.DummyTrigger.BadTimerTriggerDescriptor4 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.triggers.TriggerTest.DummyTrigger.BadTimerTriggerDescriptor5 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.triggers.TriggerTest.DummyTrigger.BadTimerTriggerDescriptor6 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.triggers.TriggerTest.DummyTrigger.BadTimerTriggerDescriptor7 indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.util.FullDuplexHttpServiceTest.Endpoint indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.util.FullDuplexHttpServiceTest.EndpointCrumbExclusion indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.widgets.BuildTimeTrendTest.NonAbstractJob.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.AdvancedButtonTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.BooleanRadioTest.BooleanRadioTestDescribable.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.BooleanRadioTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.ComboBoxTest.XssProperty.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.DropdownDescriptorSelectorTest.Apple.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.DropdownDescriptorSelectorTest.Banana.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.DropdownDescriptorSelectorTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.DropdownDescriptorSelectorTest.RootActionImpl.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.DropdownListTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.EnumSetTest.EnumSetTestDescribable.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.EnumSetTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.EnumTest.Form indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.ExpandableTextboxTest.TestRootAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.ExpandableTextboxTest.ExpandableTextBoxProperty.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.FormTest.AutocompleteOffByDefault indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.FormTest.AutocompleteOnWhenTrue indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.FormTest.InputsCanSetAutocomplete indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.HeteroListTest.TestItemDescribable.DynamicDisplayNameDescriptor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.HeteroListTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.HeteroListTest.Xss.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.NameRefTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.NumberTest.MinValidation indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.NumberTest.MaxValidation indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.NumberTest.MinAndMaxValidation indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.OptionTest.UsingJellyView indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.OptionTest.UsingGroovyView indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.PasswordTest.SecretNotPlainText indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.PasswordTest.VulnerableProperty.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.PasswordTest.PasswordHolderConfiguration indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.PasswordTest.PasswordHolderBuildStep.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.PasswordTest.StringlyTypedSecretsBuilder.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.PasswordTest.FactoryImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.RepeatablePropertyTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.RepeatablePropertyTest.RootActionImpl.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.RepeatableTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.RowSetTest.Subject indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.RowVisibilityGroupTest.Beer.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.RowVisibilityGroupTest.Coke.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.RowVisibilityGroupTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.RowVisibilityGroupTest.RootActionImpl.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.SecretTextareaTest.TestBuilder.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.TextAreaTest.TestBuilder.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.TextAreaTest.TextareaTestBuilder.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.ValidateButtonTest.TestValidateIsCalled indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.ValidateButtonTest.NoInjectionArePossible indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.form.ValidateButtonTest.ValidateProperty.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.hudson.SummaryTest.TestRootAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.layout.ConfirmationLinkTest.TestRootAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.layout.IconTest.TestIcons indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.layout.IconTest.TestBallColorTd indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.layout.IconTest.TestTasks indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.layout.RenderOnDemandTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.layout.StopButtonTest.TestRootAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.layout.SvgIconTest.TestRootAction indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.layout.TaskTest.postLink indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.layout.UserExperimentalFlagTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] lib.layout.UserExperimentalFlagTest.Test1UserExperimentalFlag indexed under org.jvnet.hudson.test.TestExtension
+[INFO] org.kohsuke.stapler.BindTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] org.kohsuke.stapler.BindTest.RootActionWithWellKnownURL indexed under org.jvnet.hudson.test.TestExtension
+[INFO] org.kohsuke.stapler.BindTest.RootActionWithWellKnownURLWithQuotes indexed under org.jvnet.hudson.test.TestExtension
+[INFO] org.kohsuke.stapler.BindTest.RootActionWithDescriptor indexed under org.jvnet.hudson.test.TestExtension
+[INFO] org.kohsuke.stapler.BindTest.Thing.DescriptorImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] org.kohsuke.stapler.beanutils.TagTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] scripts.BehaviorTest.RootActionImpl indexed under org.jvnet.hudson.test.TestExtension
+[INFO] jenkins.plugins.dynamic_extension_loading.CustomExtensionLoadedViaConstructor indexed under org.jenkinsci.plugins.variant.OptionalExtension
+[INFO] jenkins.plugins.dynamic_extension_loading.CustomExtensionLoadedViaListener indexed under org.jenkinsci.plugins.variant.OptionalExtension
+[INFO] jenkins.plugins.dynamic_extension_loading.CustomPeriodicWork indexed under org.jenkinsci.plugins.variant.OptionalExtension
+[INFO] jenkins.plugins.optional_depender.OptionalDepender indexed under org.jenkinsci.plugins.variant.OptionalExtension
+[INFO] jenkins.plugins.optional_depender.OptionalDependerExtension indexed under org.jenkinsci.plugins.variant.OptionalExtension
+[INFO] jenkins.security.security3501Test.Security3501RootAction indexed under org.jenkinsci.plugins.variant.OptionalExtension
+[INFO] hudson.ExtensionFinderTest.ModuleImpl indexed under hudson.Extension
+[INFO] hudson.ExtensionListTest.Dog indexed under hudson.Extension
+[INFO] hudson.ExtensionListTest.Cat indexed under hudson.Extension
+[INFO] hudson.ExtensionListTest.Tai.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.ExtensionListTest.Saba.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.ExtensionListTest.Toyota indexed under hudson.Extension
+[INFO] hudson.ExtensionListTest.honda indexed under hudson.Extension
+[INFO] hudson.ExtensionListTest.mazda indexed under hudson.Extension
+[INFO] hudson.LauncherTest.QuietShell.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.LauncherTest.QuietBatchFile.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.ProcStarterTest.EchoWrapper.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.ProcStarterTest.DecoratedWrapper.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.ProcStarterTest.EchoBuilder.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.cli.BuildCommandTest.NullDefaultValueParameterDefinition.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.cli.RunRangeCommandTest.DummyRangeCommand indexed under hudson.Extension
+[INFO] hudson.model.FingerprintCleanupThreadTest.TestFileFingerprintStorage.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.FingerprintCleanupThreadTest.TestExternalFingerprintStorage.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.ItemGroupMixInTest.MockBuildWrapperThrowsError.DescriptorImpl indexed under hudson.Extension
+[INFO] hudson.model.ItemGroupMixInTest.MockBuilderThrowsError.DESCRIPTOR indexed under hudson.Extension
+[INFO] hudson.model.ItemGroupMixInTest.MockBuildTriggerThrowsError.DESCRIPTOR indexed under hudson.Extension
+[INFO] hudson.model.ItemGroupMixInTest.MockPublisherThrowsError.DESCRIPTOR indexed under hudson.Extension
+[INFO] hudson.scm.ChangeLogSetTest.ThrowExceptionChangeLogAnnotator indexed under hudson.Extension
+[INFO] hudson.scm.ChangeLogSetTest.ThrowErrorChangeLogAnnotator indexed under hudson.Extension
+[INFO] hudson.tasks.UserAvatarResolverTest.UserAvatarResolverImpl indexed under hudson.Extension
+[INFO] hudson.triggers.TriggerTest.MockTrigger.DESCRIPTOR indexed under hudson.Extension
+[INFO] jenkins.security.csp.winstoneResponseHeaderLengthTest.ContributorImpl.getInstance indexed under hudson.Extension
+[INFO] jenkins.triggers.TriggerTest.BadTimerTrigger.DescriptorImpl indexed under hudson.Extension
+[INFO] lib.form.ComboBoxTest.CompoundFieldComboBoxBuilder.DescriptorImpl indexed under hudson.Extension
+[INFO] lib.form.ComboBoxTest.CompoundField.DescriptorImpl indexed under hudson.Extension
+[INFO] lib.form.EnumTest.Form.DescriptorImpl indexed under hudson.Extension
+[INFO] lib.form.PasswordTest.NodePropertyWithSecret.DescriptorImpl indexed under hudson.Extension
+[INFO] lib.form.RepeatablePropertyTest.ExcitingObject.ExcitingDescriptor indexed under hudson.Extension
+[INFO] lib.form.RepeatablePropertyTest.ExcitingObjectContainer.DescriptorImpl indexed under hudson.Extension
+[INFO] lib.form.RepeatableTest.Apple.D indexed under hudson.Extension
+[INFO] lib.form.RepeatableTest.Banana.D indexed under hudson.Extension
+[INFO] lib.form.ValidateButtonTest.TestValidateIsCalled.DescriptorImpl indexed under hudson.Extension
+[INFO] lib.form.ValidateButtonTest.NoInjectionArePossible.DescriptorImpl indexed under hudson.Extension
+[INFO] org.kohsuke.stapler.Security1097Test.RootActionImpl indexed under hudson.Extension
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/markup/MarkupFormatterTest.java:[78,16] Generating hudson/markup/MarkupFormatterTest/DummyMarkupImpl.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/model/DescriptorTest.java:[155,38] Generating hudson/model/DescriptorTest/D1.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/model/DescriptorTest.java:[165,38] Generating hudson/model/DescriptorTest/D2.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/model/DescriptorTest.java:[177,38] Generating hudson/model/DescriptorTest/B1.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/model/DescriptorTest.java:[238,38] Generating hudson/model/DescriptorTest/B2.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/model/JobPropertyTest.java:[126,16] Generating hudson/model/JobPropertyTest/JobPropertyWithConfigImpl.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/model/RunTest.java:[298,92] Generating hudson/model/RunTest/Mgr/Factory.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/model/RunTest.java:[477,92] Generating hudson/model/RunTest/SlowMgr/Factory.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/model/Security3915Test.java:[119,16] Generating hudson/model/Security3915Test/NonColumnGadget.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/model/UserPropertyTest.java:[140,16] Generating hudson/model/UserPropertyTest/SetUserUserProperty.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/model/UserPropertyTest.java:[186,16] Generating hudson/model/UserPropertyTest/InnerUserClass.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/model/ViewPropertyTest.java:[82,16] Generating hudson/model/ViewPropertyTest/ViewPropertyImpl.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/model/ViewTest.java:[543,16] Generating hudson/model/ViewTest/PropertyImpl.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/model/labels/LabelAtomPropertyTest.java:[55,16] Generating hudson/model/labels/LabelAtomPropertyTest/LabelAtomPropertyImpl.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/security/GlobalSecurityConfigurationReadOnlyModeTest.java:[79,16] Generating hudson/security/GlobalSecurityConfigurationReadOnlyModeTest/FieldAuthorizationStrategy.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/security/SecurityRealmTest.java:[175,16] Generating hudson/security/SecurityRealmTest/OldSecurityRealm.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/slaves/NodePropertyTest.java:[91,16] Generating hudson/slaves/NodePropertyTest/PropertyImpl.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/tasks/CommandInterpreterTest.java:[49,16] Generating hudson/tasks/CommandInterpreterTest/TestCommandInterpreter.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/triggers/TriggerStartTest.java:[130,16] Generating hudson/triggers/TriggerStartTest/MockTrigger.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/triggers/TriggerTest.java:[69,16] Generating hudson/triggers/TriggerTest/MockTrigger.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/util/FormFieldValidatorTest.java:[129,16] Generating hudson/util/FormFieldValidatorTest/CodeMirrorStep.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/util/FormFieldValidatorTest.java:[201,16] Generating hudson/util/FormFieldValidatorTest/ValidatingDescribable.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/util/RobustReflectionConverterTest.java:[120,16] Generating hudson/util/RobustReflectionConverterTest/AcceptOnlySpecificKeyword.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/util/RobustReflectionConverterTest.java:[443,16] Generating hudson/util/RobustReflectionConverterTest/TypeA.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/util/RobustReflectionConverterTest.java:[466,16] Generating hudson/util/RobustReflectionConverterTest/TypeB.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/jenkins/model/Security3916Test.java:[62,16] Generating jenkins/model/Security3916Test/ArbitraryClass.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/jenkins/scm/SCMCheckoutStrategyReadOnlyModeTest.java:[82,16] Generating jenkins/scm/SCMCheckoutStrategyReadOnlyModeTest/FieldSCMCheckoutStrategy.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/jenkins/scm/SCMCheckoutStrategyTest.java:[81,16] Generating jenkins/scm/SCMCheckoutStrategyTest/TestSCMCheckoutStrategy.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/jenkins/security/RedactSecretJsonInErrorMessageSanitizerHtmlTest.java:[282,16] Generating jenkins/security/RedactSecretJsonInErrorMessageSanitizerHtmlTest/SecretTextareaDescribable.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/jenkins/security/RedactSecretJsonInErrorMessageSanitizerHtmlTest.java:[316,16] Generating jenkins/security/RedactSecretJsonInErrorMessageSanitizerHtmlTest/TestDescribable.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/jenkins/security/Security3448Test.java:[113,16] Generating jenkins/security/Security3448Test/UnsecuredNoFreestyleAuthorizationStrategy.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/BooleanRadioTest.java:[46,16] Generating lib/form/BooleanRadioTest/BooleanRadioTestDescribable.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/ComboBoxTest.java:[76,16] Generating lib/form/ComboBoxTest/CompoundFieldComboBoxBuilder.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/ComboBoxTest.java:[118,16] Generating lib/form/ComboBoxTest/CompoundField.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/DropdownDescriptorSelectorTest.java:[77,16] Generating lib/form/DropdownDescriptorSelectorTest/Apple.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/DropdownDescriptorSelectorTest.java:[88,16] Generating lib/form/DropdownDescriptorSelectorTest/Banana.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/EnumSetTest.java:[47,16] Generating lib/form/EnumSetTest/EnumSetTestDescribable.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/PasswordTest.java:[274,16] Generating lib/form/PasswordTest/NodePropertyWithSecret.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/PasswordTest.java:[588,16] Generating lib/form/PasswordTest/VulnerableProperty.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/PasswordTest.java:[814,16] Generating lib/form/PasswordTest/PasswordHolderBuildStep.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/PasswordTest.java:[954,16] Generating lib/form/PasswordTest/StringlyTypedSecretsBuilder.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/RepeatablePropertyTest.java:[159,16] Generating lib/form/RepeatablePropertyTest/ExcitingObject.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/RepeatablePropertyTest.java:[205,16] Generating lib/form/RepeatablePropertyTest/ExcitingObjectContainer.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/RepeatableTest.java:[141,16] Generating lib/form/RepeatableTest/Foo.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/RepeatableTest.java:[359,38] Generating lib/form/RepeatableTest/Apple.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/RepeatableTest.java:[373,38] Generating lib/form/RepeatableTest/Banana.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/RepeatableTest.java:[389,16] Generating lib/form/RepeatableTest/Fruity.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/RepeatableTest.java:[424,16] Generating lib/form/RepeatableTest/FooList.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/RowVisibilityGroupTest.java:[131,16] Generating lib/form/RowVisibilityGroupTest/Nested.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/RowVisibilityGroupTest.java:[149,16] Generating lib/form/RowVisibilityGroupTest/Beer.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/RowVisibilityGroupTest.java:[160,16] Generating lib/form/RowVisibilityGroupTest/Coke.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/SecretTextareaTest.java:[149,16] Generating lib/form/SecretTextareaTest/TestBuilder.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/TextAreaTest.java:[48,16] Generating lib/form/TextAreaTest/TestBuilder.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/TextAreaTest.java:[120,16] Generating lib/form/TextAreaTest/TextareaTestBuilder.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/model/Security3879Test.java:[83,19] Generating hudson/model/Security3879Test/MapHolder.javadoc
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/util/FormFieldValidatorTest.java:[275,35] Generating hudson/util/FormFieldValidatorTest/ValidatingDescribable/DescriptorImpl/doCheckPopulatedSecretTextarea.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/util/FormFieldValidatorTest.java:[259,35] Generating hudson/util/FormFieldValidatorTest/ValidatingDescribable/DescriptorImpl/doCheckEmptyPassword.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/util/FormFieldValidatorTest.java:[135,35] Generating hudson/util/FormFieldValidatorTest/CodeMirrorStep/DescriptorImpl/doCheckCommand.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/util/FormFieldValidatorTest.java:[271,35] Generating hudson/util/FormFieldValidatorTest/ValidatingDescribable/DescriptorImpl/doCheckEmptySecretTextarea.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/jenkins/security/SuspiciousRequestFilterTest.java:[100,21] Generating jenkins/security/SuspiciousRequestFilterTest/Foo/doBar.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/TextAreaTest.java:[68,35] Generating lib/form/TextAreaTest/TestBuilder/DescriptorImpl/doCheckText1.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/jenkins/bugs/Jenkins19124Test.java:[87,35] Generating jenkins/bugs/Jenkins19124Test/Foo/DescriptorImpl/doCheckAlpha.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/jenkins/security/stapler/StaplerRoutableActionTest.java:[38,21] Generating jenkins/security/stapler/StaplerRoutableActionTest/TestNewRulesRoutableAction/doWebMethod5.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/ValidateButtonTest.java:[117,25] Generating lib/form/ValidateButtonTest/TestValidateIsCalled/DescriptorImpl/doValidateTest1.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/ComboBoxTest.java:[88,34] Generating lib/form/ComboBoxTest/CompoundFieldComboBoxBuilder/DescriptorImpl/doFillFooItems.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/jenkins/security/SuspiciousRequestFilterTest.java:[105,21] Generating jenkins/security/SuspiciousRequestFilterTest/Foo/doIndex.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/util/FormFieldValidatorTest.java:[267,35] Generating hudson/util/FormFieldValidatorTest/ValidatingDescribable/DescriptorImpl/doCheckTextarea.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/util/FormFieldValidatorTest.java:[263,35] Generating hudson/util/FormFieldValidatorTest/ValidatingDescribable/DescriptorImpl/doCheckPopulatedPassword.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/PasswordTest.java:[597,35] Generating lib/form/PasswordTest/VulnerableProperty/DescriptorImpl/doCheckSecret.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/jenkins/security/stapler/DoActionFilterTest.java:[189,21] Generating jenkins/security/stapler/DoActionFilterTest/TestNewRulesOk/doAnnotatedParamQueryParameter.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/lib/form/TextAreaTest.java:[73,35] Generating lib/form/TextAreaTest/TestBuilder/DescriptorImpl/doCheckText2.stapler
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/RelativePathTest.java:[49,33] Generating hudson/RelativePathTest/Model/DescriptorImpl/doFillAbcItems.stapler
+[WARNING] unknown enum constant javax.annotation.meta.When.MAYBE
+  reason: class file for javax.annotation.meta.When not found
+[WARNING] unknown enum constant javax.annotation.meta.When.ALWAYS
+[WARNING] unknown enum constant javax.annotation.meta.When.UNKNOWN
+[WARNING] unknown enum constant javax.annotation.meta.When.MAYBE
+  reason: class file for javax.annotation.meta.When not found
+[WARNING] unknown enum constant javax.annotation.meta.When.ALWAYS
+[WARNING] unknown enum constant javax.annotation.meta.When.UNKNOWN
+[WARNING] unknown enum constant javax.annotation.meta.When.MAYBE
+  reason: class file for javax.annotation.meta.When not found
+[WARNING] unknown enum constant javax.annotation.meta.When.ALWAYS
+[WARNING] unknown enum constant javax.annotation.meta.When.UNKNOWN
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/CustomPluginManagerTest.java: Some input files use or override a deprecated API.
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/CustomPluginManagerTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/ExtensionListTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /home/runner/work/jenkins/jenkins/test/src/test/java/hudson/ExtensionListTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- hpi:3.1838.va_13472137a_6a_:resolve-test-dependencies (prepare-test-plugins) @ jenkins-test ---
+[INFO] 
+[INFO] --- hpi:3.1838.va_13472137a_6a_:test-runtime (test-runtime) @ jenkins-test ---
+[INFO] Setting jenkins.addOpens to --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED
+[INFO] Setting jenkins.insaneHook to --patch-module='java.base=/home/runner/work/jenkins/jenkins/test/target/patch-modules/org-netbeans-insane-hook.jar' --add-exports=java.base/org.netbeans.insane.hook=ALL-UNNAMED
+[INFO] Setting jenkins.javaAgent to -javaagent:'/home/runner/.m2/repository/org/mockito/mockito-core/5.23.0/mockito-core-5.23.0.jar'
+[INFO] 
+[INFO] --- surefire:3.6.0:test (functional-test) @ jenkins-test ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running hudson.cli.ConsoleCommandTest
+   0.222 [id=1]	INFO	o.jvnet.hudson.test.WarExploder#explode: Using jenkins.war resources from /home/runner/work/jenkins/jenkins/war/target/jenkins
+   0.621 [id=1]	INFO	o.jvnet.hudson.test.JenkinsRule#createWebServer2: Running on http://localhost:46513/jenkins/
+   0.693 [id=1]	INFO	jenkins.model.Jenkins#<init>: Starting version 2.595-SNAPSHOT
+   0.769 [id=43]	INFO	jenkins.InitReactorRunner$1#onAttained: Started initialization
+   1.388 [id=47]	INFO	jenkins.InitReactorRunner$1#onAttained: Listed all plugins
+   1.412 [id=47]	INFO	j.b.api.BouncyCastlePlugin#start: /home/runner/work/jenkins/jenkins/test/target/j h7114910105014141515/plugins/bouncycastle-api/WEB-INF/optional-lib not found; for non RealJenkinsRule this is fine and can be ignored.
+   2.548 [id=48]	INFO	jenkins.InitReactorRunner$1#onAttained: Prepared all plugins
+   2.562 [id=45]	INFO	jenkins.InitReactorRunner$1#onAttained: Started all plugins
+   2.565 [id=41]	INFO	jenkins.InitReactorRunner$1#onAttained: Augmented all extensions
+   2.945 [id=47]	INFO	jenkins.InitReactorRunner$1#onAttained: System config loaded
+   2.946 [id=48]	INFO	jenkins.InitReactorRunner$1#onAttained: System config adapted
+   2.947 [id=45]	INFO	jenkins.InitReactorRunner$1#onAttained: Loaded all jobs
+   2.950 [id=45]	INFO	jenkins.InitReactorRunner$1#onAttained: Configuration for all jobs updated
+   3.245 [id=46]	INFO	jenkins.InitReactorRunner$1#onAttained: Completed initialization
+   3.897 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Stopping Jenkins
+WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.
+WARN: Please see http://www.slf4j.org/codes.html#release for an explanation.
+   3.920 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Jenkins stopped
+   3.963 [id=1]	INFO	o.j.h.t.TemporaryDirectoryAllocator#dispose: deleting /home/runner/work/jenkins/jenkins/test/target/j h7114910105014141515
+   0.079 [id=1]	INFO	o.jvnet.hudson.test.JenkinsRule#createWebServer2: Running on http://localhost:45645/jenkins/
+   0.083 [id=1]	INFO	jenkins.model.Jenkins#<init>: Starting version 2.595-SNAPSHOT
+   0.099 [id=103]	INFO	jenkins.InitReactorRunner$1#onAttained: Started initialization
+   0.102 [id=102]	INFO	jenkins.InitReactorRunner$1#onAttained: Listed all plugins
+   0.108 [id=109]	INFO	j.b.api.BouncyCastlePlugin#start: /home/runner/work/jenkins/jenkins/test/target/j h18106876360858399072/plugins/bouncycastle-api/WEB-INF/optional-lib not found; for non RealJenkinsRule this is fine and can be ignored.
+   0.230 [id=107]	INFO	jenkins.InitReactorRunner$1#onAttained: Prepared all plugins
+   0.233 [id=109]	INFO	jenkins.InitReactorRunner$1#onAttained: Started all plugins
+   0.235 [id=106]	INFO	jenkins.InitReactorRunner$1#onAttained: Augmented all extensions
+   0.346 [id=107]	INFO	jenkins.InitReactorRunner$1#onAttained: System config loaded
+   0.347 [id=103]	INFO	jenkins.InitReactorRunner$1#onAttained: System config adapted
+   0.347 [id=103]	INFO	jenkins.InitReactorRunner$1#onAttained: Loaded all jobs
+   0.348 [id=103]	INFO	jenkins.InitReactorRunner$1#onAttained: Configuration for all jobs updated
+   0.360 [id=102]	INFO	jenkins.InitReactorRunner$1#onAttained: Completed initialization
+   1.410 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Stopping Jenkins
+WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.
+WARN: Please see http://www.slf4j.org/codes.html#release for an explanation.
+   1.415 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Jenkins stopped
+   1.457 [id=1]	INFO	o.j.h.t.TemporaryDirectoryAllocator#dispose: deleting /home/runner/work/jenkins/jenkins/test/target/j h18106876360858399072
+   0.071 [id=1]	INFO	o.jvnet.hudson.test.JenkinsRule#createWebServer2: Running on http://localhost:40695/jenkins/
+   0.075 [id=1]	INFO	jenkins.model.Jenkins#<init>: Starting version 2.595-SNAPSHOT
+   0.080 [id=147]	INFO	jenkins.InitReactorRunner$1#onAttained: Started initialization
+   0.082 [id=147]	INFO	jenkins.InitReactorRunner$1#onAttained: Listed all plugins
+   0.086 [id=153]	INFO	j.b.api.BouncyCastlePlugin#start: /home/runner/work/jenkins/jenkins/test/target/j h8438927600503573665/plugins/bouncycastle-api/WEB-INF/optional-lib not found; for non RealJenkinsRule this is fine and can be ignored.
+   0.199 [id=152]	INFO	jenkins.InitReactorRunner$1#onAttained: Prepared all plugins
+   0.202 [id=151]	INFO	jenkins.InitReactorRunner$1#onAttained: Started all plugins
+   0.203 [id=152]	INFO	jenkins.InitReactorRunner$1#onAttained: Augmented all extensions
+   0.346 [id=152]	INFO	jenkins.InitReactorRunner$1#onAttained: System config loaded
+   0.347 [id=153]	INFO	jenkins.InitReactorRunner$1#onAttained: System config adapted
+   0.347 [id=153]	INFO	jenkins.InitReactorRunner$1#onAttained: Loaded all jobs
+   0.348 [id=153]	INFO	jenkins.InitReactorRunner$1#onAttained: Configuration for all jobs updated
+   0.354 [id=153]	INFO	jenkins.InitReactorRunner$1#onAttained: Completed initialization
+   0.394 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Stopping Jenkins
+WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.
+WARN: Please see http://www.slf4j.org/codes.html#release for an explanation.
+   0.399 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Jenkins stopped
+   0.444 [id=1]	INFO	o.j.h.t.TemporaryDirectoryAllocator#dispose: deleting /home/runner/work/jenkins/jenkins/test/target/j h8438927600503573665
+   0.077 [id=1]	INFO	o.jvnet.hudson.test.JenkinsRule#createWebServer2: Running on http://localhost:42293/jenkins/
+   0.082 [id=1]	INFO	jenkins.model.Jenkins#<init>: Starting version 2.595-SNAPSHOT
+   0.087 [id=190]	INFO	jenkins.InitReactorRunner$1#onAttained: Started initialization
+   0.089 [id=191]	INFO	jenkins.InitReactorRunner$1#onAttained: Listed all plugins
+   0.091 [id=191]	INFO	j.b.api.BouncyCastlePlugin#start: /home/runner/work/jenkins/jenkins/test/target/j h15323544525101014675/plugins/bouncycastle-api/WEB-INF/optional-lib not found; for non RealJenkinsRule this is fine and can be ignored.
+   0.209 [id=189]	INFO	jenkins.InitReactorRunner$1#onAttained: Prepared all plugins
+   0.211 [id=195]	INFO	jenkins.InitReactorRunner$1#onAttained: Started all plugins
+   0.214 [id=190]	INFO	jenkins.InitReactorRunner$1#onAttained: Augmented all extensions
+   0.222 [id=193]	INFO	jenkins.InitReactorRunner$1#onAttained: System config loaded
+   0.225 [id=196]	INFO	jenkins.InitReactorRunner$1#onAttained: System config adapted
+   0.226 [id=196]	INFO	jenkins.InitReactorRunner$1#onAttained: Loaded all jobs
+   0.340 [id=196]	INFO	jenkins.InitReactorRunner$1#onAttained: Configuration for all jobs updated
+   0.353 [id=191]	INFO	jenkins.InitReactorRunner$1#onAttained: Completed initialization
+   0.386 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Stopping Jenkins
+WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.
+WARN: Please see http://www.slf4j.org/codes.html#release for an explanation.
+   0.391 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Jenkins stopped
+   0.433 [id=1]	INFO	o.j.h.t.TemporaryDirectoryAllocator#dispose: deleting /home/runner/work/jenkins/jenkins/test/target/j h15323544525101014675
+   0.074 [id=1]	INFO	o.jvnet.hudson.test.JenkinsRule#createWebServer2: Running on http://localhost:45705/jenkins/
+   0.079 [id=1]	INFO	jenkins.model.Jenkins#<init>: Starting version 2.595-SNAPSHOT
+   0.084 [id=233]	INFO	jenkins.InitReactorRunner$1#onAttained: Started initialization
+   0.088 [id=239]	INFO	jenkins.InitReactorRunner$1#onAttained: Listed all plugins
+   0.091 [id=232]	INFO	j.b.api.BouncyCastlePlugin#start: /home/runner/work/jenkins/jenkins/test/target/j h5408166732233575050/plugins/bouncycastle-api/WEB-INF/optional-lib not found; for non RealJenkinsRule this is fine and can be ignored.
+   0.199 [id=236]	INFO	jenkins.InitReactorRunner$1#onAttained: Prepared all plugins
+   0.201 [id=236]	INFO	jenkins.InitReactorRunner$1#onAttained: Started all plugins
+   0.203 [id=233]	INFO	jenkins.InitReactorRunner$1#onAttained: Augmented all extensions
+   0.446 [id=235]	INFO	jenkins.InitReactorRunner$1#onAttained: System config loaded
+   0.447 [id=235]	INFO	jenkins.InitReactorRunner$1#onAttained: System config adapted
+   0.448 [id=235]	INFO	jenkins.InitReactorRunner$1#onAttained: Loaded all jobs
+   0.448 [id=237]	INFO	jenkins.InitReactorRunner$1#onAttained: Configuration for all jobs updated
+   0.452 [id=234]	INFO	jenkins.InitReactorRunner$1#onAttained: Completed initialization
+   0.488 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Stopping Jenkins
+WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.
+WARN: Please see http://www.slf4j.org/codes.html#release for an explanation.
+   0.494 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Jenkins stopped
+   0.535 [id=1]	INFO	o.j.h.t.TemporaryDirectoryAllocator#dispose: deleting /home/runner/work/jenkins/jenkins/test/target/j h5408166732233575050
+   0.051 [id=1]	INFO	o.jvnet.hudson.test.JenkinsRule#createWebServer2: Running on http://localhost:39239/jenkins/
+   0.054 [id=1]	INFO	jenkins.model.Jenkins#<init>: Starting version 2.595-SNAPSHOT
+   0.058 [id=276]	INFO	jenkins.InitReactorRunner$1#onAttained: Started initialization
+   0.061 [id=276]	INFO	jenkins.InitReactorRunner$1#onAttained: Listed all plugins
+   0.063 [id=277]	INFO	j.b.api.BouncyCastlePlugin#start: /home/runner/work/jenkins/jenkins/test/target/j h5754246536582274766/plugins/bouncycastle-api/WEB-INF/optional-lib not found; for non RealJenkinsRule this is fine and can be ignored.
+   0.155 [id=278]	INFO	jenkins.InitReactorRunner$1#onAttained: Prepared all plugins
+   0.158 [id=278]	INFO	jenkins.InitReactorRunner$1#onAttained: Started all plugins
+   0.159 [id=279]	INFO	jenkins.InitReactorRunner$1#onAttained: Augmented all extensions
+   0.226 [id=276]	INFO	jenkins.InitReactorRunner$1#onAttained: System config loaded
+   0.227 [id=276]	INFO	jenkins.InitReactorRunner$1#onAttained: System config adapted
+   0.227 [id=276]	INFO	jenkins.InitReactorRunner$1#onAttained: Loaded all jobs
+   0.228 [id=276]	INFO	jenkins.InitReactorRunner$1#onAttained: Configuration for all jobs updated
+   0.232 [id=280]	INFO	jenkins.InitReactorRunner$1#onAttained: Completed initialization
+   0.758 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Stopping Jenkins
+WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.
+WARN: Please see http://www.slf4j.org/codes.html#release for an explanation.
+   0.762 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Jenkins stopped
+   0.803 [id=1]	INFO	o.j.h.t.TemporaryDirectoryAllocator#dispose: deleting /home/runner/work/jenkins/jenkins/test/target/j h5754246536582274766
+   0.059 [id=1]	INFO	o.jvnet.hudson.test.JenkinsRule#createWebServer2: Running on http://localhost:36045/jenkins/
+   0.063 [id=1]	INFO	jenkins.model.Jenkins#<init>: Starting version 2.595-SNAPSHOT
+   0.066 [id=328]	INFO	jenkins.InitReactorRunner$1#onAttained: Started initialization
+   0.068 [id=328]	INFO	jenkins.InitReactorRunner$1#onAttained: Listed all plugins
+   0.069 [id=328]	INFO	j.b.api.BouncyCastlePlugin#start: /home/runner/work/jenkins/jenkins/test/target/j h1255057040216958108/plugins/bouncycastle-api/WEB-INF/optional-lib not found; for non RealJenkinsRule this is fine and can be ignored.
+   0.158 [id=332]	INFO	jenkins.InitReactorRunner$1#onAttained: Prepared all plugins
+   0.160 [id=332]	INFO	jenkins.InitReactorRunner$1#onAttained: Started all plugins
+   0.162 [id=331]	INFO	jenkins.InitReactorRunner$1#onAttained: Augmented all extensions
+   0.275 [id=327]	INFO	jenkins.InitReactorRunner$1#onAttained: System config loaded
+   0.277 [id=332]	INFO	jenkins.InitReactorRunner$1#onAttained: System config adapted
+   0.277 [id=332]	INFO	jenkins.InitReactorRunner$1#onAttained: Loaded all jobs
+   0.278 [id=331]	INFO	jenkins.InitReactorRunner$1#onAttained: Configuration for all jobs updated
+   0.282 [id=334]	INFO	jenkins.InitReactorRunner$1#onAttained: Completed initialization
+   0.302 [id=1]	WARNING	h.c.h.GenericItemOptionHandler#parseArguments: running as user could not find hudson.model.FreeStyleProject@556aed22[aProject] of class hudson.model.Job
+   0.309 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Stopping Jenkins
+WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.
+WARN: Please see http://www.slf4j.org/codes.html#release for an explanation.
+   0.315 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Jenkins stopped
+   0.364 [id=1]	INFO	o.j.h.t.TemporaryDirectoryAllocator#dispose: deleting /home/runner/work/jenkins/jenkins/test/target/j h1255057040216958108
+   0.057 [id=1]	INFO	o.jvnet.hudson.test.JenkinsRule#createWebServer2: Running on http://localhost:38413/jenkins/
+   0.060 [id=1]	INFO	jenkins.model.Jenkins#<init>: Starting version 2.595-SNAPSHOT
+   0.064 [id=371]	INFO	jenkins.InitReactorRunner$1#onAttained: Started initialization
+   0.066 [id=371]	INFO	jenkins.InitReactorRunner$1#onAttained: Listed all plugins
+   0.068 [id=372]	INFO	j.b.api.BouncyCastlePlugin#start: /home/runner/work/jenkins/jenkins/test/target/j h8746700186585774705/plugins/bouncycastle-api/WEB-INF/optional-lib not found; for non RealJenkinsRule this is fine and can be ignored.
+   0.163 [id=375]	INFO	jenkins.InitReactorRunner$1#onAttained: Prepared all plugins
+   0.165 [id=374]	INFO	jenkins.InitReactorRunner$1#onAttained: Started all plugins
+   0.165 [id=374]	INFO	jenkins.InitReactorRunner$1#onAttained: Augmented all extensions
+   0.258 [id=377]	INFO	jenkins.InitReactorRunner$1#onAttained: System config loaded
+   0.258 [id=371]	INFO	jenkins.InitReactorRunner$1#onAttained: System config adapted
+   0.259 [id=374]	INFO	jenkins.InitReactorRunner$1#onAttained: Loaded all jobs
+   0.259 [id=374]	INFO	jenkins.InitReactorRunner$1#onAttained: Configuration for all jobs updated
+   0.275 [id=372]	INFO	jenkins.InitReactorRunner$1#onAttained: Completed initialization
+  10.425 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Stopping Jenkins
+WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.
+WARN: Please see http://www.slf4j.org/codes.html#release for an explanation.
+  10.431 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Jenkins stopped
+  10.475 [id=1]	INFO	o.j.h.t.TemporaryDirectoryAllocator#dispose: deleting /home/runner/work/jenkins/jenkins/test/target/j h8746700186585774705
+   0.067 [id=1]	INFO	o.jvnet.hudson.test.JenkinsRule#createWebServer2: Running on http://localhost:36493/jenkins/
+   0.073 [id=1]	INFO	jenkins.model.Jenkins#<init>: Starting version 2.595-SNAPSHOT
+   0.080 [id=434]	INFO	jenkins.InitReactorRunner$1#onAttained: Started initialization
+   0.084 [id=440]	INFO	jenkins.InitReactorRunner$1#onAttained: Listed all plugins
+   0.086 [id=440]	INFO	j.b.api.BouncyCastlePlugin#start: /home/runner/work/jenkins/jenkins/test/target/j h6032488951545085987/plugins/bouncycastle-api/WEB-INF/optional-lib not found; for non RealJenkinsRule this is fine and can be ignored.
+   0.176 [id=440]	INFO	jenkins.InitReactorRunner$1#onAttained: Prepared all plugins
+   0.179 [id=436]	INFO	jenkins.InitReactorRunner$1#onAttained: Started all plugins
+   0.180 [id=437]	INFO	jenkins.InitReactorRunner$1#onAttained: Augmented all extensions
+   0.259 [id=434]	INFO	jenkins.InitReactorRunner$1#onAttained: System config loaded
+   0.260 [id=434]	INFO	jenkins.InitReactorRunner$1#onAttained: System config adapted
+   0.260 [id=434]	INFO	jenkins.InitReactorRunner$1#onAttained: Loaded all jobs
+   0.261 [id=434]	INFO	jenkins.InitReactorRunner$1#onAttained: Configuration for all jobs updated
+   0.265 [id=438]	INFO	jenkins.InitReactorRunner$1#onAttained: Completed initialization
+   0.795 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Stopping Jenkins
+WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.
+WARN: Please see http://www.slf4j.org/codes.html#release for an explanation.
+   0.800 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Jenkins stopped
+   0.847 [id=1]	INFO	o.j.h.t.TemporaryDirectoryAllocator#dispose: deleting /home/runner/work/jenkins/jenkins/test/target/j h6032488951545085987
+   0.059 [id=1]	INFO	o.jvnet.hudson.test.JenkinsRule#createWebServer2: Running on http://localhost:39077/jenkins/
+   0.062 [id=1]	INFO	jenkins.model.Jenkins#<init>: Starting version 2.595-SNAPSHOT
+   0.065 [id=482]	INFO	jenkins.InitReactorRunner$1#onAttained: Started initialization
+   0.066 [id=487]	INFO	jenkins.InitReactorRunner$1#onAttained: Listed all plugins
+   0.067 [id=482]	INFO	j.b.api.BouncyCastlePlugin#start: /home/runner/work/jenkins/jenkins/test/target/j h11649817685671595594/plugins/bouncycastle-api/WEB-INF/optional-lib not found; for non RealJenkinsRule this is fine and can be ignored.
+   0.125 [id=482]	INFO	jenkins.InitReactorRunner$1#onAttained: Prepared all plugins
+   0.127 [id=487]	INFO	jenkins.InitReactorRunner$1#onAttained: Started all plugins
+   0.127 [id=488]	INFO	jenkins.InitReactorRunner$1#onAttained: Augmented all extensions
+   0.208 [id=482]	INFO	jenkins.InitReactorRunner$1#onAttained: System config loaded
+   0.209 [id=481]	INFO	jenkins.InitReactorRunner$1#onAttained: System config adapted
+   0.209 [id=488]	INFO	jenkins.InitReactorRunner$1#onAttained: Loaded all jobs
+   0.210 [id=488]	INFO	jenkins.InitReactorRunner$1#onAttained: Configuration for all jobs updated
+   0.222 [id=487]	INFO	jenkins.InitReactorRunner$1#onAttained: Completed initialization
+   0.751 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Stopping Jenkins
+WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.
+WARN: Please see http://www.slf4j.org/codes.html#release for an explanation.
+   0.755 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Jenkins stopped
+   0.802 [id=1]	INFO	o.j.h.t.TemporaryDirectoryAllocator#dispose: deleting /home/runner/work/jenkins/jenkins/test/target/j h11649817685671595594
+   0.041 [id=1]	INFO	o.jvnet.hudson.test.JenkinsRule#createWebServer2: Running on http://localhost:46179/jenkins/
+   0.044 [id=1]	INFO	jenkins.model.Jenkins#<init>: Starting version 2.595-SNAPSHOT
+   0.046 [id=530]	INFO	jenkins.InitReactorRunner$1#onAttained: Started initialization
+   0.053 [id=529]	INFO	jenkins.InitReactorRunner$1#onAttained: Listed all plugins
+   0.054 [id=534]	INFO	j.b.api.BouncyCastlePlugin#start: /home/runner/work/jenkins/jenkins/test/target/j h1648849577937550476/plugins/bouncycastle-api/WEB-INF/optional-lib not found; for non RealJenkinsRule this is fine and can be ignored.
+   0.135 [id=536]	INFO	jenkins.InitReactorRunner$1#onAttained: Prepared all plugins
+   0.139 [id=532]	INFO	jenkins.InitReactorRunner$1#onAttained: Started all plugins
+   0.141 [id=532]	INFO	jenkins.InitReactorRunner$1#onAttained: Augmented all extensions
+   0.258 [id=531]	INFO	jenkins.InitReactorRunner$1#onAttained: System config loaded
+   0.259 [id=531]	INFO	jenkins.InitReactorRunner$1#onAttained: System config adapted
+   0.259 [id=531]	INFO	jenkins.InitReactorRunner$1#onAttained: Loaded all jobs
+   0.259 [id=531]	INFO	jenkins.InitReactorRunner$1#onAttained: Configuration for all jobs updated
+   0.263 [id=531]	INFO	jenkins.InitReactorRunner$1#onAttained: Completed initialization
+  10.408 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Stopping Jenkins
+WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.
+WARN: Please see http://www.slf4j.org/codes.html#release for an explanation.
+  10.413 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Jenkins stopped
+  10.458 [id=1]	INFO	o.j.h.t.TemporaryDirectoryAllocator#dispose: deleting /home/runner/work/jenkins/jenkins/test/target/j h1648849577937550476
+   0.052 [id=1]	INFO	o.jvnet.hudson.test.JenkinsRule#createWebServer2: Running on http://localhost:37365/jenkins/
+   0.057 [id=1]	INFO	jenkins.model.Jenkins#<init>: Starting version 2.595-SNAPSHOT
+   0.062 [id=584]	INFO	jenkins.InitReactorRunner$1#onAttained: Started initialization
+   0.063 [id=584]	INFO	jenkins.InitReactorRunner$1#onAttained: Listed all plugins
+   0.066 [id=584]	INFO	j.b.api.BouncyCastlePlugin#start: /home/runner/work/jenkins/jenkins/test/target/j h124431927475535420/plugins/bouncycastle-api/WEB-INF/optional-lib not found; for non RealJenkinsRule this is fine and can be ignored.
+   0.144 [id=589]	INFO	jenkins.InitReactorRunner$1#onAttained: Prepared all plugins
+   0.146 [id=586]	INFO	jenkins.InitReactorRunner$1#onAttained: Started all plugins
+   0.146 [id=589]	INFO	jenkins.InitReactorRunner$1#onAttained: Augmented all extensions
+   0.223 [id=583]	INFO	jenkins.InitReactorRunner$1#onAttained: System config loaded
+   0.223 [id=584]	INFO	jenkins.InitReactorRunner$1#onAttained: System config adapted
+   0.224 [id=584]	INFO	jenkins.InitReactorRunner$1#onAttained: Loaded all jobs
+   0.224 [id=584]	INFO	jenkins.InitReactorRunner$1#onAttained: Configuration for all jobs updated
+   0.228 [id=589]	INFO	jenkins.InitReactorRunner$1#onAttained: Completed initialization
+   0.781 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Stopping Jenkins
+WARN: The method class org.apache.commons.logging.impl.SLF4JLogFactory#release() was invoked.
+WARN: Please see http://www.slf4j.org/codes.html#release for an explanation.
+   0.784 [id=1]	INFO	hudson.lifecycle.Lifecycle#onStatusUpdate: Jenkins stopped
+   0.830 [id=1]	INFO	o.j.h.t.TemporaryDirectoryAllocator#dispose: deleting /home/runner/work/jenkins/jenkins/test/target/j h124431927475535420
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 31.86 s -- in hudson.cli.ConsoleCommandTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:25 min
+[INFO] Finished at: 2026-12-14T06:13:24Z
+[INFO] ------------------------------------------------------------------------
