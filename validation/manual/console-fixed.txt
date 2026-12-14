@@ -1,7 +1,7 @@
 Started from command line by anonymous
 Running as SYSTEM
-Building in workspace /tmp/tmp.SPSLuXmK2V/workspace/quiet
-[quiet] $ /bin/sh -xe /tmp/jenkins3647801763717001205.sh
+Building in workspace /tmp/tmp.5LeuizMMWN/workspace/quiet
+[quiet] $ /bin/sh -xe /tmp/jenkins7621795011942404156.sh
 + echo start
 start
 + sleep 60

@@ -1,27 +1,27 @@
 ===== old =====
-console -f thread: nid=3188 (tid 3188)
+console -f thread: nid=3026 (tid 3026)
 CPU used by that thread over 20 s of quiet build: 0.00 s (0.0% of one core)
-CPU used by the whole controller over the same 20 s: 20.08 s (100.4% of one core)
+CPU used by the whole controller over the same 20 s: 20.14 s (100.7% of one core)
 thread dump of the console -f thread:
-"CLI handler for anonymous" #88 [3188] prio=5 os_prio=0 cpu=28092.01ms elapsed=28.27s tid=0x000071e130002190 nid=3188 runnable  [0x000071e18e64c000]
+"CLI handler for anonymous" #88 [3026] prio=5 os_prio=0 cpu=27971.29ms elapsed=28.25s tid=0x0000770dd407a210 nid=3026 runnable  [0x0000770e1d8ae000]
    java.lang.Thread.State: RUNNABLE
-	at java.io.RandomAccessFile.open0(java.base@21.0.13.1/Native Method)
-	at java.io.RandomAccessFile.open(java.base@21.0.13.1/RandomAccessFile.java:356)
-	at java.io.RandomAccessFile.<init>(java.base@21.0.13.1/RandomAccessFile.java:273)
-	at java.io.RandomAccessFile.<init>(java.base@21.0.13.1/RandomAccessFile.java:223)
-	at org.kohsuke.stapler.framework.io.LargeText$FileSession.<init>(LargeText.java:691)
-	at org.kohsuke.stapler.framework.io.LargeText$2.open(LargeText.java:154)
-	at org.kohsuke.stapler.framework.io.LargeText.writeLogUncounted(LargeText.java:270)
-	at org.kohsuke.stapler.framework.io.LargeText.writeLogTo(LargeText.java:264)
-	at hudson.console.AnnotatedLargeText.writeLogTo(AnnotatedLargeText.java:231)
-	at org.kohsuke.stapler.framework.io.LargeText.writeLogTo(LargeText.java:247)
-	at hudson.console.AnnotatedLargeText.writeLogTo(AnnotatedLargeText.java:215)
-	at hudson.cli.ConsoleCommand.run(ConsoleCommand.java:77)
+	at sun.nio.ch.UnixFileDispatcherImpl.read0(java.base@21.0.13.1/Native Method)
+	at sun.nio.ch.UnixFileDispatcherImpl.read(java.base@21.0.13.1/UnixFileDispatcherImpl.java:51)
+	at sun.nio.ch.IOUtil.readIntoNativeBuffer(java.base@21.0.13.1/IOUtil.java:340)
+	at sun.nio.ch.IOUtil.read(java.base@21.0.13.1/IOUtil.java:306)
+	at sun.nio.ch.IOUtil.read(java.base@21.0.13.1/IOUtil.java:283)
+	at sun.nio.ch.FileChannelImpl.read(java.base@21.0.13.1/FileChannelImpl.java:234)
+	- locked <0x000000071ca47ad0> (a java.lang.Object)
+	at sun.nio.ch.ChannelInputStream.read(java.base@21.0.13.1/ChannelInputStream.java:74)
+	at sun.nio.ch.ChannelInputStream.read(java.base@21.0.13.1/ChannelInputStream.java:103)
+	- locked <0x000000071ca47b20> (a sun.nio.ch.ChannelInputStream)
+	at java.io.DataInputStream.readFully(java.base@21.0.13.1/DataInputStream.java:208)
+	at java.io.DataInputStream.readShort(java.base@21.0.13.1/DataInputStream.java:319)
 console -f returned after 57 s with output:
 Started from command line by anonymous
 Running as SYSTEM
-Building in workspace /tmp/tmp.9Vzw3ocWQQ/workspace/quiet
-[quiet] $ /bin/sh -xe /tmp/jenkins4076921580860606178.sh
+Building in workspace /tmp/tmp.jtE9QtMJyX/workspace/quiet
+[quiet] $ /bin/sh -xe /tmp/jenkins8102528502500447019.sh
 + echo start
 start
 + sleep 60
@@ -30,11 +30,11 @@ done
 Finished: SUCCESS
 
 ===== fixed =====
-console -f thread: nid=3522 (tid 3522)
+console -f thread: nid=3326 (tid 3326)
 CPU used by that thread over 20 s of quiet build: 0.00 s (0.0% of one core)
-CPU used by the whole controller over the same 20 s: 0.05 s (0.2% of one core)
+CPU used by the whole controller over the same 20 s: 0.07 s (0.3% of one core)
 thread dump of the console -f thread:
-"CLI handler for anonymous" #89 [3522] prio=5 os_prio=0 cpu=15.05ms elapsed=28.18s tid=0x0000742f68031d80 nid=3522 waiting on condition  [0x0000742fb1ea2000]
+"CLI handler for anonymous" #90 [3326] prio=5 os_prio=0 cpu=17.48ms elapsed=28.19s tid=0x00007f4fb802bc10 nid=3326 waiting on condition  [0x00007f5054dc3000]
    java.lang.Thread.State: TIMED_WAITING (sleeping)
 	at java.lang.Thread.sleep0(java.base@21.0.13.1/Native Method)
 	at java.lang.Thread.sleep(java.base@21.0.13.1/Thread.java:509)
@@ -42,14 +42,14 @@ thread dump of the console -f thread:
 	at hudson.cli.CLICommand.main(CLICommand.java:262)
 	at hudson.cli.CLIAction$ServerSideImpl.run(CLIAction.java:364)
 	at hudson.cli.CLIAction$2.lambda$opened$0(CLIAction.java:210)
-	at hudson.cli.CLIAction$2$$Lambda/0x0000742fb867ae70.run(Unknown Source)
+	at hudson.cli.CLIAction$2$$Lambda/0x00007f500866b170.run(Unknown Source)
 	at java.lang.Thread.runWith(java.base@21.0.13.1/Thread.java:1596)
 	at java.lang.Thread.run(java.base@21.0.13.1/Thread.java:1583)
-console -f returned after 58 s with output:
+console -f returned after 57 s with output:
 Started from command line by anonymous
 Running as SYSTEM
-Building in workspace /tmp/tmp.SPSLuXmK2V/workspace/quiet
-[quiet] $ /bin/sh -xe /tmp/jenkins3647801763717001205.sh
+Building in workspace /tmp/tmp.5LeuizMMWN/workspace/quiet
+[quiet] $ /bin/sh -xe /tmp/jenkins7621795011942404156.sh
 + echo start
 start
 + sleep 60
