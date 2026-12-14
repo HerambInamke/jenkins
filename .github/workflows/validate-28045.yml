@@ -40,7 +40,7 @@ jobs:
       - name: Step 2 - build what the tests depend on
         run: |
           set -o pipefail
-          mvn -B -ntp -am -pl war,bom -Pquick-build clean install 2>&1 | tee validation/02-quick-build.log
+          mvn -B -ntp -U -Daether.connector.http.retryHandler.count=5 -am -pl war,bom -Pquick-build clean install 2>&1 | tee validation/02-quick-build.log
 
       - name: Step 3 - ConsoleCommandTailTest with the fix
         run: |
