@@ -1,0 +1,7 @@
+[ERROR] Error executing Maven.
+[ERROR] Extension io.jenkins.tools.incrementals:git-changelist-maven-extension:1.13 or one of its dependencies could not be resolved: Plugin io.jenkins.tools.incrementals:git-changelist-maven-extension:1.13 or one of its dependencies could not be resolved:
+	Failed to read artifact descriptor for io.jenkins.tools.incrementals:git-changelist-maven-extension:jar:1.13
+
+[ERROR] Caused by: Plugin io.jenkins.tools.incrementals:git-changelist-maven-extension:1.13 or one of its dependencies could not be resolved:
+	Failed to read artifact descriptor for io.jenkins.tools.incrementals:git-changelist-maven-extension:jar:1.13
+
