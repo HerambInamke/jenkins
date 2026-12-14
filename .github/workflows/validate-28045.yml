@@ -1,0 +1,87 @@
+name: Validate fix for 28045
+
+on:
+  push:
+    branches:
+      - ci/28045-validation-2
+    paths-ignore:
+      - "validation/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Environment
+        run: |
+          mkdir -p validation
+          {
+            echo "commit under test: $(git rev-parse HEAD)"
+            echo "fix commit:        $(git log -1 --format='%h %s' -- core/src/main/java/hudson/cli/ConsoleCommand.java)"
+            echo "runner:            $(uname -sr), $(nproc) CPUs"
+            java -version 2>&1
+            mvn -v 2>&1 | head -1
+          } | tee validation/00-environment.txt
+
+      - name: Step 2 - build what the tests depend on
+        run: |
+          set -o pipefail
+          mvn -B -ntp -am -pl war,bom -Pquick-build clean install 2>&1 | tee validation/02-quick-build.log
+
+      - name: Step 3 - ConsoleCommandTailTest with the fix
+        run: |
+          set -o pipefail
+          mvn -B -ntp -pl core -Dtest=ConsoleCommandTailTest test 2>&1 | tee validation/03-core-tests.log
+          cp core/target/surefire-reports/*ConsoleCommandTailTest* validation/ || true
+
+      - name: Step 4 - regression check with the old loop restored (expected to fail)
+        run: |
+          FIX=$(git log -1 --format=%H -- core/src/main/java/hudson/cli/ConsoleCommand.java)
+          {
+            echo "\$ git checkout ${FIX:0:7}~1 -- core/src/main/java/hudson/cli/ConsoleCommand.java   # old loop"
+            git checkout "$FIX~1" -- core/src/main/java/hudson/cli/ConsoleCommand.java
+            grep -n -A4 "do {" core/src/main/java/hudson/cli/ConsoleCommand.java
+          } > validation/04-regression-check.log 2>&1
+          set +e
+          mvn -B -ntp -pl core -Dtest='ConsoleCommandTailTest#followWaitsBetweenPollsWhileTheBuildIsQuiet' test >> validation/04-regression-check.log 2>&1
+          echo "maven exit code with old loop: $?" >> validation/04-regression-check.log
+          set -e
+          git checkout HEAD -- core/src/main/java/hudson/cli/ConsoleCommand.java
+          git diff --quiet HEAD -- core/src/main/java/hudson/cli/ConsoleCommand.java && echo "fix restored (git checkout HEAD -- ...)" >> validation/04-regression-check.log
+          tail -40 validation/04-regression-check.log
+
+      - name: Step 5 - ConsoleCommandTest functional tests
+        run: |
+          set -o pipefail
+          mvn -B -ntp -pl test -Dtest=ConsoleCommandTest test 2>&1 | tee validation/05-functional-tests.log
+
+      - name: Step 6 - spotless check
+        run: |
+          set -o pipefail
+          mvn -B -ntp -pl core spotless:check 2>&1 | tee validation/06-spotless.log
+
+      - name: Commit results back to this branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > validation/run.txt
+          echo "job status: ${{ job.status }}" >> validation/run.txt
+          git add -f validation
+          git commit -m "Validation results for run ${{ github.run_id }}"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
